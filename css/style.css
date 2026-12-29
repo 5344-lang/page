@@ -113,18 +113,32 @@ section { padding: 64px 0; }
 
 /* ── 홈: 패키지 표 ── */
 .home-pkgs { background: var(--beige); }
-.home-pkg-grid { border-top: 2px solid var(--text); }
-.home-pkg {
-  display: grid; grid-template-columns: 1.1fr 1.3fr 15em 5em; gap: 4px 24px; align-items: baseline; width: 100%;
-  padding: 18px 0; background: none; border: 0; border-bottom: 1px solid var(--brown-light); text-align: left; cursor: pointer;
-}
+/* 카드: 테두리만 쓰고 그림자, 떠오르는 효과는 쓰지 않습니다 */
+.fig-box { display: block; background: var(--beige); padding: 12px 10px; }
+.fig { display: block; width: 100%; max-width: 160px; margin: 0 auto; fill: var(--text); }
+.fig .a { fill: var(--green); } .fig .b { fill: #D5DAE6; } .fig .w { fill: #fff; }
+.fig .ln, .fig .lt, .fig .al { fill: none; stroke: #9AA3B8; stroke-width: 1.2; } .fig .lt { stroke: #D5DAE6; }
+.fig .al { stroke: var(--green); stroke-width: 2; }
+.fig .af { fill: var(--green); fill-opacity: .16; stroke: var(--green); stroke-width: 1.6; }
+.fig .pp { fill: #fff; stroke: #9AA3B8; } .fig .gb, .fig .ga { fill: none; stroke: #D5DAE6; stroke-width: 8; } .fig .ga { stroke: var(--text); } .fig .ga:last-child { stroke: var(--green); }
+.fig text { font-size: 11px; }
+.pkg-figs { display: flex; background: var(--beige); }
+.pkg-figs .fig-box { flex: 1 1 0; min-width: 0; padding: 12px 8px; }
+.pkg-figs .fig { height: 58px; }
+.home-pkg-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.home-pkg { display: flex; flex-direction: column; align-items: stretch; background: #fff; border: 1px solid var(--brown-light); border-radius: var(--radius); padding: 0 0 16px; text-align: left; cursor: pointer; overflow: hidden; }
+.home-pkg:hover { border-color: var(--text); }
+.home-pkg > :not(.pkg-figs) { margin-left: 16px; margin-right: 16px; }
+.home-pkg .pkg-figs { margin-bottom: 14px; border-bottom: 1px solid var(--beige-dark); }
+.hp-name { font-size: .93rem; }
+.home-pkg .hp-priceline { margin-top: auto; padding-top: 14px; }
 .hp-title { font-size: 1.06rem; font-weight: 700; }
 .hp-tags { font-size: .93rem; color: var(--text-muted); }
-.hp-priceline { text-align: right; white-space: nowrap; }
+.hp-priceline { white-space: nowrap; }
 .hp-old { color: var(--text-muted); font-size: .88rem; text-decoration: line-through; margin-right: 8px; }
 .hp-price { font-size: 1.1rem; font-weight: 900; }
 .hp-badge { color: var(--green); font-size: .88rem; font-weight: 700; margin-left: 8px; }
-.hp-more { font-size: .9rem; text-align: right; text-decoration: underline; text-underline-offset: 4px; }
+.hp-more { margin-top: 6px; font-size: .9rem; text-decoration: underline; text-underline-offset: 4px; }
 .home-pkg:hover .hp-title, .home-pkg:hover .hp-more { color: var(--green); }
 .home-more { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 10px 28px; }
 
@@ -136,6 +150,7 @@ section { padding: 64px 0; }
 .steps .get { margin-top: 8px; }
 .steps .get li { counter-increment: none; padding: 7px 0; border-top: 1px solid var(--beige-dark); font-size: .95rem; color: var(--text); }
 .steps-note { margin-top: 28px; font-size: .95rem; }
+.steps-note + .steps-note { margin-top: 4px; }
 
 /* ── 홈: 후기 ── */
 .quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
@@ -207,24 +222,27 @@ section { padding: 64px 0; }
 .filter-chip { background: none; border: 0; border-bottom: 3px solid transparent; padding: 8px 0; font-size: .97rem; color: var(--text-muted); cursor: pointer; }
 .filter-chip:hover { color: var(--text); }
 .filter-chip.active { color: var(--text); font-weight: 700; border-color: var(--green); }
-.test-grid { border-top: 2px solid var(--text); }
 .test-card { padding: 20px 0; border-bottom: 1px solid var(--beige-dark); }
 .section-alt .test-card { border-color: var(--brown-light); }
-.test-card.hidden { display: none; }
-#testGrid .test-card {
-  display: grid; grid-template-columns: 17em 1fr 6.5em auto auto; column-gap: 24px; align-items: center;
-  grid-template-areas: 'name desc price more cart' 'meta desc price more cart';
-}
-.test-card-plain { grid-area: name; font-size: 1.08rem; font-weight: 700; letter-spacing: -.02em; }
-.test-card-price { grid-area: price; text-align: right; font-weight: 700; white-space: nowrap; }
-.test-card-price small { display: block; font-size: .82rem; font-weight: 400; color: var(--text-muted); }
-#testGrid .test-card-meta { grid-area: meta; font-size: .88rem; color: var(--text-muted); }
-#testGrid .test-card p { grid-area: desc; font-size: .96rem; }
-#testGrid .btn { grid-area: more; }
-.btn-quick-cart { grid-area: cart; min-height: 46px; padding: 8px 18px; background: #fff; border: 1px solid var(--text); border-radius: var(--radius); font-size: .95rem; font-weight: 700; cursor: pointer; transition: var(--transition); }
+.test-card.hidden { display: none !important; }
+.version-rows.test-grid { border-top: 2px solid var(--text); }
+#testGrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+#testGrid .test-card { display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto auto auto 1fr auto; align-items: center; padding: 0 0 14px; border: 1px solid var(--brown-light); border-radius: var(--radius); overflow: hidden; }
+#testGrid .test-card > * { grid-column: 1 / -1; margin: 0 14px; }
+#testGrid .test-card > .tc-link { margin: 0; }
+.tc-link .test-card-plain { display: block; margin: 12px 14px 0; }
+.tc-link:hover .test-card-plain { text-decoration: underline; text-underline-offset: 4px; }
+.test-card-plain { font-size: 1.05rem; font-weight: 700; line-height: 1.4; letter-spacing: -.02em; }
+#testGrid .tc-who { font-size: .95rem; color: var(--text); margin-top: 4px; }
+#testGrid .tc-what { font-size: .88rem; margin-top: 8px; }
+#testGrid .tc-meta { font-size: .88rem; align-self: start; }
+.tc-meta span { display: block; }
+#testGrid .test-card-price { grid-column: 1; margin: 12px 0 0 14px; font-weight: 700; font-size: 1.08rem; white-space: nowrap; }
+.test-card-price small { display: block; font-size: .8rem; font-weight: 400; color: var(--text-muted); }
+#testGrid .btn-quick-cart { grid-column: 2; margin: 12px 14px 0 0; min-height: 44px; padding: 6px 16px; }
+.fig-note { margin-top: 16px; font-size: .88rem; }
+.btn-quick-cart { min-height: 46px; padding: 8px 18px; background: #fff; border: 1px solid var(--text); border-radius: var(--radius); font-size: .95rem; font-weight: 700; cursor: pointer; transition: var(--transition); }
 .btn-quick-cart:hover { background: var(--beige); }
-#testGrid .btn-primary { background: none; color: var(--text); padding: 8px 0; text-decoration: underline; text-underline-offset: 4px; }
-#testGrid .btn-primary:hover { color: var(--green); }
 /* TCI 연령별 버전 */
 .version-rows .test-card { display: grid; grid-template-columns: 13em 1fr; column-gap: 28px; }
 .version-rows .test-card-meta { grid-column: 2; }
@@ -234,14 +252,19 @@ section { padding: 64px 0; }
 .page-top h1 { margin-bottom: 8px; }
 .pkg-group { margin: 44px 0 12px; font-size: 1.3rem; }
 .pkg-group-note { margin: -4px 0 14px; max-width: 46em; }
-.pkg-rows { border-top: 2px solid var(--text); }
-.pkg-row { display: grid; grid-template-columns: 1.5fr 1.1fr 14.5em auto auto; gap: 4px 24px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--beige-dark); }
-.pkg-row h3 { font-size: 1.05rem; }
+.pkg-rows { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.pkg-row { display: grid; grid-template-columns: 1fr auto auto; grid-template-rows: auto auto auto 1fr auto auto; gap: 0 14px; align-items: center; border: 1px solid var(--brown-light); border-radius: var(--radius); padding-bottom: 14px; overflow: hidden; }
+.pkg-row > * { grid-column: 1 / -1; margin: 0 16px; }
+.pkg-row .pkg-figs { margin: 0; border-bottom: 1px solid var(--beige-dark); }
+.pkg-row h3 { font-size: 1.08rem; line-height: 1.4; margin-top: 14px; }
 .pkg-row p { font-size: .93rem; }
-.pkg-row-price { text-align: right; white-space: nowrap; }
+.pkg-row .pkg-row-name { color: var(--text); margin-top: 2px; }
+.pkg-row .pkg-row-tests { align-self: start; }
+.pkg-row .pkg-row-price { grid-column: 1 / 3; margin: 12px 0 0 16px; white-space: nowrap; }
+.pkg-row .pkg-row-more { grid-column: 1; justify-self: start; margin: 4px 0 0 16px; }
+.pkg-row .btn-quick-cart { grid-column: 3; grid-row: 5 / 7; align-self: end; margin: 0 16px 0 0; min-height: 44px; }
 .pkg-row-more { min-height: 44px; padding: 0; background: none; border: 0; font-size: .95rem; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; white-space: nowrap; }
 .pkg-row-more:hover { color: var(--green); }
-.pkg-row .btn-quick-cart { grid-area: auto; }
 
 /* ── 창 (맞춤 추천, 패키지) ── */
 .modal-overlay, .pkg-overlay { position: fixed; inset: 0; z-index: 1000; display: none; align-items: center; justify-content: center; padding: 20px; background: rgba(31,42,77,.55); }
@@ -308,15 +331,9 @@ section { padding: 64px 0; }
 /* ── 좁은 화면 ── */
 @media (max-width: 900px) {
   .hero-inner { grid-template-columns: 1fr; gap: 36px; }
-  #testGrid .test-card { grid-template-columns: 1fr auto auto; row-gap: 2px; grid-template-areas: 'name name name' 'meta meta meta' 'desc desc desc' 'price more cart'; }
-  #testGrid .test-card p { margin: 6px 0 8px; }
-  .test-card-price { text-align: left; }
   #pkgMActions { grid-template-columns: 1fr; }
-  .pkg-row { grid-template-columns: 1fr auto auto; column-gap: 12px; }
-  .pkg-row .hp-old, .pkg-row .hp-badge { font-size: .8rem; }
-  .pkg-row .btn-quick-cart { padding: 0 14px; }
-  .pkg-row > :nth-child(-n+2) { grid-column: 1 / -1; }
-  .pkg-row-price { text-align: left; }
+  #testGrid { grid-template-columns: repeat(3, 1fr); }
+  .pkg-rows, .home-pkg-grid { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 768px) {
   .container, .gnb-inner { padding: 0 20px; }
@@ -328,9 +345,30 @@ section { padding: 64px 0; }
   .hero { padding: 36px 0 48px; }
   .hero-desc { font-size: 1rem; }
   .sheet { padding: 22px 20px 8px; }
-  .home-pkg { grid-template-columns: 1fr auto; padding: 16px 0; }
-  .hp-title, .hp-tags { grid-column: 1 / -1; }
-  .hp-priceline { text-align: left; }
+  /* 휴대폰: 검사는 두 칸, 패키지는 그림을 낮게 */
+  #testGrid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  #testGrid .test-card { padding-bottom: 10px; }
+  #testGrid .test-card > *, .tc-link .test-card-plain { margin-left: 10px; margin-right: 10px; }
+  #testGrid .tc-what { display: none; }
+  #testGrid .tc-meta { font-size: .82rem; margin-top: 4px; }
+  #testGrid .test-card-price { margin: 8px 0 0 10px; font-size: 1rem; }
+  #testGrid .btn-quick-cart { margin: 8px 10px 0 0; padding: 4px 12px; }
+  #testGrid .test-card-price { min-width: 0; }
+  .test-card-price small { white-space: normal; line-height: 1.35; }
+  .pkg-rows, .home-pkg-grid { grid-template-columns: 1fr; gap: 12px; }
+  .pkg-figs, .home-pkg .pkg-figs { flex-direction: column; justify-content: center; gap: 8px; margin: 0; padding: 10px 6px; border-bottom: 0; }
+  .pkg-figs .fig-box { flex: none; padding: 0; } .pkg-figs .fig { height: 34px; }
+  .home-pkg, .pkg-row { display: grid; grid-template-columns: 84px 1fr auto; padding: 0; gap: 0; }
+  .home-pkg > .pkg-figs, .pkg-row > .pkg-figs { grid-column: 1; grid-row: 1 / 8; align-self: stretch; }
+  .home-pkg > :not(.pkg-figs) { grid-column: 2 / -1; margin: 0 14px; }
+  .home-pkg > .hp-title { margin-top: 12px; }
+  .home-pkg > .hp-priceline { padding-top: 6px; }
+  .home-pkg > .hp-more { margin: 2px 14px 12px; }
+  .pkg-row > :not(.pkg-figs) { grid-column: 2 / -1; margin: 0 14px; }
+  .pkg-row > h3:not(.pkg-figs) { margin: 12px 14px 0; font-size: 1.02rem; }
+  .pkg-row > .pkg-row-price { grid-column: 2 / -1; margin: 6px 14px 0; }
+  .pkg-row > .pkg-row-more { grid-column: 2; margin: 0 0 10px 14px; align-self: center; }
+  .pkg-row > .btn-quick-cart { grid-column: 3; grid-row: 5; margin: 0 12px 10px 0; min-height: 42px; }
   .steps, .quotes, .combo-grid { grid-template-columns: 1fr; gap: 28px; }
   .trust-card { grid-template-columns: 1fr; }
   .trust-card > *, .trust-card > h4 { grid-column: 1; grid-row: auto; }
@@ -356,3 +394,5 @@ section { padding: 64px 0; }
   .hero-links .btn { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+
+@media (max-width: 480px) { .test-card-price small { font-size: .74rem; letter-spacing: -.03em; } #testGrid .btn-quick-cart { padding-left: 10px; padding-right: 10px; min-width: 0; } }

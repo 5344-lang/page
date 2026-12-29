@@ -497,7 +497,7 @@ function injectCartButtons() {
   // 검사 카드 (tests.html의 .test-card)
   document.querySelectorAll('.test-card').forEach(card => {
     if (card.querySelector('.btn-quick-cart')) return;
-    const link = card.querySelector('a.btn');
+    const link = card.querySelector('a.tc-link');
     if (!link) return;
     const href = link.getAttribute('href') || '';
     const key = href.replace(/^.*\//, '').replace('.html', '');
@@ -514,9 +514,22 @@ function injectCartButtons() {
     btn.addEventListener('click', () => quickAddCart(btn.dataset.addPkg, 'pkg')));
 }
 
-/* ─── 목록에 가격 넣기 (전체 검사, 패키지) ─── */
+/* 결과지 장수: 화면에 걸어 둔 샘플 PDF에서 직접 센 것 (2026-12-29) */
+const RESULT_PAGES = {
+  tci: '결과지 2쪽과 보고서 6~7쪽', kocean: '결과지 9~12쪽', golden: '결과지 21쪽', rs: '결과지 9쪽', kiri: '결과지 10쪽',
+  pai: '결과지 12쪽', cst: '결과지 8~9쪽', sct: '결과지 5~6쪽', mlst: '결과지 7쪽', kcmii: '결과지 21쪽', sts: '결과지 14~15쪽',
+  pat: '결과지 7~8쪽', neo: '결과지 6쪽', mindfit: '결과지 4쪽', cat: '간략형 1쪽, 상세형 11쪽', ieej: '결과지 9쪽'
+};
+const pkgFigures = keys => [...new Set(keys)].map(k => `<span class="fig-box">${TEST_FIGURES(k)}</span>`).join('');
+
+/* ─── 카드에 그림과 가격 넣기 (전체 검사, 패키지) ─── */
 function renderListPrices() {
   const won = n => n.toLocaleString('ko-KR') + '원';
+  if (typeof TEST_FIGURES !== 'undefined') {
+    document.querySelectorAll('[data-fig]').forEach(el => { el.innerHTML = TEST_FIGURES(el.dataset.fig); });
+    document.querySelectorAll('[data-figs]').forEach(el => { el.innerHTML = pkgFigures(PKG_INFO[el.dataset.figs].testKeys); });
+  }
+  document.querySelectorAll('[data-pages]').forEach(el => { const p = RESULT_PAGES[el.dataset.pages]; if (p) el.textContent = p; });
   document.querySelectorAll('[data-price-of]').forEach(el => {
     const t = TEST_PRICES[el.dataset.priceOf];
     if (t) el.innerHTML = won(t.price) + (t.free ? '<small>리뷰 약속 시 무료</small>' : '');
@@ -607,10 +620,10 @@ function applyPrices() {
 
   // 가격, 받는 것, 담기를 이 상자 한곳에서만 안내합니다
   const get = {
-    tci: '8쪽 결과지, 해석상담보고서, AI 해석 프롬프트', golden: '8쪽 결과지, AI 해석 프롬프트',
-    mlst: '결과지, 공부법용 AI 프롬프트', kcmii: '결과지, 전공 탐색용 AI 프롬프트',
-    sts: '결과지(동물 유형 설명, 양육 코칭 포함), AI 해석 프롬프트'
-  }[page] || '결과지, AI 해석 프롬프트';
+    tci: '결과지 2쪽, 해석상담보고서 6~7쪽, AI 해석 프롬프트', cat: '결과지(간략형 1쪽 또는 상세형 11쪽), AI 해석 프롬프트',
+    mlst: `${RESULT_PAGES.mlst}, 공부법용 AI 프롬프트`, kcmii: `${RESULT_PAGES.kcmii}, 전공 탐색용 AI 프롬프트`,
+    sts: `${RESULT_PAGES.sts}(동물 유형 설명, 양육 코칭 포함), AI 해석 프롬프트`
+  }[page] || `${RESULT_PAGES[page] || '결과지'}, AI 해석 프롬프트`;
   const kids = {
     tci: '아이의 공부 습관까지 보고 싶다면', rs: '아이의 학습 검사도 함께 보고 싶다면', sts: '아이의 공부 습관까지 보고 싶다면',
     pat: '아이의 공부 습관까지 보고 싶다면', mlst: '초등~고등학생 학년별 패키지는', sct: '초등 3학년 이상 아이의 학습 검사와 함께 받으려면'
@@ -641,7 +654,11 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
 function renderHomePkgs() {
   const grid = document.getElementById('homePkgGrid');
   if (!grid || typeof PKG_INFO === 'undefined') return;
-  const KEYS = ['pkg_personality', 'pkg_mental', 'pkg_couple', 'pkg_parenting_elem'];
+  const WHO = {
+    pkg_personality: '심리검사가 처음인 분', pkg_mental: '요즘 마음이 지친 분',
+    pkg_couple: '같은 이유로 자꾸 다투는 커플', pkg_parenting_elem: '초등 자녀를 이해하고 싶은 부모'
+  };
+  const KEYS = Object.keys(WHO);
   const won = n => n.toLocaleString('ko-KR') + '원';
   grid.innerHTML = KEYS.filter(k => PKG_INFO[k]).map(k => {
     const p = PKG_INFO[k], { total, discounted, rate } = computePkgPrice(p.testKeys);
@@ -651,7 +668,9 @@ function renderHomePkgs() {
       : `<b class="hp-price">${won(discounted)}</b>`;
     const tags = (p.tags || []).map(t => `<span class="tag">${t}</span>`).join('');
     return `<button type="button" class="home-pkg" data-pkg="${k}">
-      <b class="hp-title">${title}</b>
+      <span class="pkg-figs">${typeof TEST_FIGURES !== 'undefined' ? pkgFigures(p.testKeys) : ''}</span>
+      <b class="hp-title">${WHO[k]}</b>
+      <span class="hp-name">${title}</span>
       <span class="hp-tags">${tags}</span>
       <span class="hp-priceline">${price}</span>
       <span class="hp-more">구성 보기</span></button>`;
