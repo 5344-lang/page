@@ -70,7 +70,7 @@ const TEST_PRICES = {
    ============================================================ */
 const KMONG_SET_PRICES = [
   { tests: ['ieej', 'rs'],                              price: 26000 },
-  { tests: ['ieej', 'rs', 'sct'],                       price: 34000 },
+  { tests: ['ieej', 'rs', 'sct'],                       price: 31000 },
   { tests: ['golden', 'golden'],                        price: 47000 },
   { tests: ['tci', 'tci', 'kiri', 'kiri', 'sct'],       price: 68000 },
   { tests: ['sts', 'pat'],                              price: 24000 },
