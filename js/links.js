@@ -45,7 +45,7 @@ const STORE_LINKS = {
    가격 설정 — active: true = 판매중 / false = 판매중지
    ============================================================ */
 const TEST_PRICES = {
-  tci    : { price:  27000, active: true },
+  tci    : { price:  23000, active: true },
   kocean : { price:  12000, active: true },
   golden : { price:  26000, active: true },
   rs     : { price:  12000, active: true },
