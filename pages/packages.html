@@ -5,11 +5,11 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>추천 패키지 — 똑심마인드</title>
-  <meta name="description" content="목적에 맞는 패키지로 더 깊은 자기 이해를. 핵심·관계·성장 3개 라인, 총 7가지 맞춤 패키지를 확인하세요.">
+  <title>추천 패키지 | 똑심마인드</title>
+  <meta name="description" content="같이 받으면 좋은 심리검사를 묶은 패키지입니다. 따로 살 때보다 저렴합니다.">
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <link rel="alternate icon" href="../favicon.svg">
-  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/style.css?v=20261229b">
 </head>
 <body>
 
@@ -18,11 +18,11 @@
   <div class="gnb-inner">
     <a href="../index.html" class="gnb-logo"><img src="../assets/logo.png" alt="" class="bear-mini"> 똑심마인드</a>
     <div class="gnb-menu">
-      <a href="../index.html">맞춤 검사 찾기</a>
+      <a href="../index.html?quiz=1">맞춤 추천</a>
       <a href="packages.html">패키지</a>
       <a href="tests.html">전체 검사</a>
       <a href="cart.html">장바구니</a>
-      <a href="https://5344-lang.github.io/kids/" class="gnb-kids">키즈 ↗</a>
+      <a href="https://5344-lang.github.io/kids/" class="gnb-kids">키즈</a>
       <a data-store="store" href="https://kmong.com/gig/766983" target="_blank" rel="noopener noreferrer" class="gnb-store-btn">문의하기</a>
     </div>
     <button type="button" class="gnb-mobile-cta" data-quiz-open>맞춤 추천</button>
@@ -30,282 +30,145 @@
   </div>
 </nav>
 <div class="mobile-menu" id="mobileMenu">
-  <a href="../index.html">맞춤 검사 찾기</a>
   <a href="packages.html">패키지</a>
   <a href="tests.html">전체 검사</a>
   <a href="cart.html">장바구니</a>
-  <a href="https://5344-lang.github.io/kids/" class="gnb-kids">키즈 ↗</a>
+  <a href="https://5344-lang.github.io/kids/" class="gnb-kids">키즈</a>
   <a data-store="store" href="https://kmong.com/gig/766983" target="_blank" rel="noopener noreferrer">문의하기</a>
 </div>
 
-<!-- PAGE HEADER -->
-<section style="padding: 48px 0 0;">
+<section class="page-top">
   <div class="container">
-    <div class="breadcrumb"><a href="../index.html">홈</a> › 추천 패키지</div>
-    <div class="section-header reveal">
-      <div class="pre-label">추천 패키지</div>
-      <h2>목적에 맞는 패키지로<br>더 깊은 이해를</h2>
-      <p>가장 인기 있는 패키지 3가지를 먼저 확인하고, 더 다양한 조합은 아래에서 살펴보세요.</p>
-    </div>
-  </div>
-</section>
+    <h1>패키지</h1>
+    <p>검사를 2개 이상 묶으면 따로 살 때보다 저렴합니다.</p>
 
-<!-- TOP 3 HERO PACKAGES -->
-<section style="padding: 16px 0 0;">
-  <div class="container">
-    <div class="pkg-hero-grid">
-
-      <!-- ① 성장·양육 (메인 Featured) — 연령별 분리 표시 -->
-      <div class="pkg-hero-card featured reveal" style="cursor:default;">
-        <div class="pkg-hero-badge">🏆 가장 인기</div>
-        <div class="pkg-hero-icon">👨‍👩‍👧</div>
-        <div class="pkg-hero-title">성장·양육 패키지</div>
-        <div class="pkg-hero-subtitle">자녀를 더 깊이 이해하고 싶다면</div>
-        <p class="pkg-hero-desc">아이의 타고난 기질을 파악하고 부모의 양육 방식을 함께 진단합니다. 자녀 연령에 따라 기질검사 종류와 가격이 달라집니다.</p>
-        <div class="pkg-hero-who">
-          <strong>이런 분들께 추천합니다 👍</strong>
-          ・ 아이 등원 거부·정서 조절이 어려운 부모<br>
-          ・ 아이와 대화가 잘 안 되는 느낌인 부모<br>
-          ・ 내 양육 방식을 객관적으로 점검하고 싶은 분
-        </div>
-        <!-- 연령별 분리 옵션 -->
-        <div class="pkg-age-options">
-          <div class="pkg-age-option">
-            <div class="pkg-age-label">🍼 영유아 (0~7세)</div>
-            <div class="pkg-age-tests">
-              <span class="tag tag-brown">STS 기질검사</span>
-              <span class="tag tag-green">PAT-2</span>
-            </div>
-            <div class="pkg-age-price" id="priceInfant">—</div>
-            <button class="pkg-age-cta" data-pkg="pkg_parenting_infant">상세 보기 →</button>
-          </div>
-          <div class="pkg-age-option">
-            <div class="pkg-age-label">🎒 초등 (8~12세)</div>
-            <div class="pkg-age-tests">
-              <span class="tag tag-brown">JTCI</span>
-              <span class="tag tag-green">RS</span>
-              <span class="tag tag-brown">PAT-2</span>
-            </div>
-            <div class="pkg-age-price" id="priceElem">—</div>
-            <button class="pkg-age-cta" data-pkg="pkg_parenting_elem">상세 보기 →</button>
-          </div>
-          <div class="pkg-age-option">
-            <div class="pkg-age-label">📚 중·고등 (13~18세)</div>
-            <div class="pkg-age-tests">
-              <span class="tag tag-brown">JTCI</span>
-              <span class="tag tag-green">PAI-A</span>
-              <span class="tag tag-brown">PAT-2</span>
-            </div>
-            <div class="pkg-age-price" id="priceSchool">—</div>
-            <button class="pkg-age-cta" data-pkg="pkg_parenting_school">상세 보기 →</button>
-          </div>
-        </div>
+    <h2 class="pkg-group">아이와 부모</h2>
+    <p class="pkg-group-note">아이의 기질과 부모의 양육 방식을 함께 봅니다. 등원 거부, 정서 조절, 대화 문제로 고민일 때 맞아요. 공부 습관이 궁금하다면 <a href="https://5344-lang.github.io/kids/" class="text-link">똑심마인드 키즈</a>에 학년별 패키지가 있습니다.</p>
+    <div class="pkg-rows">
+      <div class="pkg-row">
+        <div><h3>성장·양육 영유아</h3><p>0~7세 자녀를 둔 부모</p></div>
+        <p class="pkg-row-tests">STS, PAT-2</p>
+        <div class="pkg-row-price" data-pkg-price="pkg_parenting_infant"></div>
+        <button type="button" class="pkg-row-more" data-pkg="pkg_parenting_infant">구성 보기</button>
+        <button type="button" class="btn-quick-cart" data-add-pkg="pkg_parenting_infant">담기</button>
       </div>
-
-      <p style="max-width:760px;margin:-8px auto 28px;text-align:center;font-size:.9rem;color:var(--text-muted);">
-        위 패키지는 <strong>아이 기질과 부모 양육태도</strong>를 이해하는 구성입니다. 공부 습관·학습 방법 중심이라면
-        <a href="https://5344-lang.github.io/kids/" style="color:var(--brown);font-weight:700;">똑심마인드 키즈</a>의 학년별 학습검사 패키지를 확인해 보세요.
-      </p>
-
-      <!-- ② 커플 핏 -->
-      <div class="pkg-hero-card reveal" data-pkg="pkg_couple">
-        <div class="pkg-hero-icon">💑</div>
-        <div class="pkg-hero-title">커플 핏 패키지</div>
-        <div class="pkg-hero-subtitle">우리가 왜 반복해서 싸우는지 알고 싶다면</div>
-        <p class="pkg-hero-desc">두 사람이 함께 TCI로 기질 차이를 이해하고, KiRi로 관계 패턴까지 비교 분석합니다.</p>
-        <div class="pkg-hero-who">
-          <strong>이런 분들께 추천합니다 👍</strong>
-          ・ 같은 패턴으로 반복해서 갈등하는 커플<br>
-          ・ 결혼 전 서로를 깊이 이해하고 싶은 예비부부<br>
-          ・ 관계를 더 건강하게 만들고 싶은 두 사람
-        </div>
-        <div class="pkg-hero-tests">
-          <span class="tag tag-brown">TCI × 2인</span>
-          <span class="tag tag-green">KiRi × 2인</span>
-          <span class="tag tag-brown">SCT 🎁포함</span>
-        </div>
-        <span class="pkg-hero-cta">패키지 상세 보기 →</span>
+      <div class="pkg-row">
+        <div><h3>성장·양육 초등</h3><p>8~12세 자녀를 둔 부모</p></div>
+        <p class="pkg-row-tests">JTCI, RS, PAT-2</p>
+        <div class="pkg-row-price" data-pkg-price="pkg_parenting_elem"></div>
+        <button type="button" class="pkg-row-more" data-pkg="pkg_parenting_elem">구성 보기</button>
+        <button type="button" class="btn-quick-cart" data-add-pkg="pkg_parenting_elem">담기</button>
       </div>
-
-      <!-- ③ 기질·성격 기본 -->
-      <div class="pkg-hero-card reveal" data-pkg="pkg_personality">
-        <div class="pkg-hero-icon">🌟</div>
-        <div class="pkg-hero-title">기질·성격 기본 패키지</div>
-        <div class="pkg-hero-subtitle">나를 가장 입체적으로 이해하는 출발점</div>
-        <p class="pkg-hero-desc">타고난 기질(TCI)과 현재 드러나는 성격(K-OCEAN)을 함께 분석해 자신을 두 렌즈로 이해합니다.</p>
-        <div class="pkg-hero-who">
-          <strong>이런 분들께 추천합니다 👍</strong>
-          ・ 처음 심리검사를 받아보는 분<br>
-          ・ 나의 기질과 성격을 종합적으로 알고 싶은 분<br>
-          ・ 자기이해의 첫 걸음을 내딛고 싶은 분
-        </div>
-        <div class="pkg-hero-tests">
-          <span class="tag tag-brown">TCI</span>
-          <span class="tag tag-green">K-OCEAN</span>
-        </div>
-        <span class="pkg-hero-cta">패키지 상세 보기 →</span>
+      <div class="pkg-row">
+        <div><h3>성장·양육 중·고등</h3><p>13~18세 자녀를 둔 부모</p></div>
+        <p class="pkg-row-tests">JTCI, PAI-A, PAT-2</p>
+        <div class="pkg-row-price" data-pkg-price="pkg_parenting_school"></div>
+        <button type="button" class="pkg-row-more" data-pkg="pkg_parenting_school">구성 보기</button>
+        <button type="button" class="btn-quick-cart" data-add-pkg="pkg_parenting_school">담기</button>
       </div>
-
     </div>
 
-    <!-- OTHER PACKAGES (Small list) -->
-    <div class="pkg-list-title">그 밖의 패키지</div>
-    <div class="pkg-small-grid">
-
-      <div class="pkg-small-card reveal" data-pkg="pkg_deepdive">
-        <div class="pkg-small-top">
-          <div class="pkg-small-icon">🔬</div>
-          <div>
-            <div class="pkg-small-title">심층 성격 분석 패키지</div>
-            <div class="pkg-small-who">정밀 임상 수준 분석을 원하는 분</div>
-          </div>
-        </div>
-        <div class="pkg-small-tests">
-          <span class="tag tag-brown">TCI</span>
-          <span class="tag tag-green">PAI</span>
-        </div>
-        <div class="pkg-small-more">상세 보기 →</div>
+    <h2 class="pkg-group">나 자신</h2>
+    <div class="pkg-rows">
+      <div class="pkg-row">
+        <div><h3>기질·성격 기본</h3><p>심리검사가 처음인 분</p></div>
+        <p class="pkg-row-tests">TCI, K-OCEAN</p>
+        <div class="pkg-row-price" data-pkg-price="pkg_personality"></div>
+        <button type="button" class="pkg-row-more" data-pkg="pkg_personality">구성 보기</button>
+        <button type="button" class="btn-quick-cart" data-add-pkg="pkg_personality">담기</button>
       </div>
-
-      <div class="pkg-small-card reveal" data-pkg="pkg_mental">
-        <div class="pkg-small-top">
-          <div class="pkg-small-icon">💚</div>
-          <div>
-            <div class="pkg-small-title">마음 회복 패키지</div>
-            <div class="pkg-small-who">심리 회복의 여정이 필요한 분</div>
-          </div>
-        </div>
-        <div class="pkg-small-tests">
-          <span class="tag tag-brown">TCI</span>
-          <span class="tag tag-green">RS 회복탄력성</span>
-          <span class="tag tag-brown">SCT 🎁무료</span>
-        </div>
-        <div class="pkg-small-more">상세 보기 →</div>
+      <div class="pkg-row">
+        <div><h3>마음 회복</h3><p>요즘 마음이 지친 분</p></div>
+        <p class="pkg-row-tests">TCI, RS, SCT 무료</p>
+        <div class="pkg-row-price" data-pkg-price="pkg_mental"></div>
+        <button type="button" class="pkg-row-more" data-pkg="pkg_mental">구성 보기</button>
+        <button type="button" class="btn-quick-cart" data-add-pkg="pkg_mental">담기</button>
       </div>
-
-      <div class="pkg-small-card reveal" data-pkg="pkg_relation1">
-        <div class="pkg-small-top">
-          <div class="pkg-small-icon">🤝</div>
-          <div>
-            <div class="pkg-small-title">관계 패턴 분석 패키지</div>
-            <div class="pkg-small-who">혼자서 관계 문제를 분석하고 싶은 분</div>
-          </div>
-        </div>
-        <div class="pkg-small-tests">
-          <span class="tag tag-brown">TCI</span>
-          <span class="tag tag-green">KiRi</span>
-        </div>
-        <div class="pkg-small-more">상세 보기 →</div>
+      <div class="pkg-row">
+        <div><h3>심층 성격 분석</h3><p>성격을 임상 척도까지 자세히 보고 싶은 분</p></div>
+        <p class="pkg-row-tests">TCI, PAI</p>
+        <div class="pkg-row-price" data-pkg-price="pkg_deepdive"></div>
+        <button type="button" class="pkg-row-more" data-pkg="pkg_deepdive">구성 보기</button>
+        <button type="button" class="btn-quick-cart" data-add-pkg="pkg_deepdive">담기</button>
       </div>
+    </div>
 
-      <div class="pkg-small-card reveal" data-pkg="pkg_career">
-        <div class="pkg-small-top">
-          <div class="pkg-small-icon">🧭</div>
-          <div>
-            <div class="pkg-small-title">진로·전공 설계 패키지</div>
-            <div class="pkg-small-who">대학생·고등학생 진로 탐색</div>
-          </div>
-        </div>
-        <div class="pkg-small-tests">
-          <span class="tag tag-brown">KCMII-2</span>
-          <span class="tag tag-green">CST</span>
-          <span class="tag tag-brown">TCI</span>
-        </div>
-        <div class="pkg-small-more">상세 보기 →</div>
+    <h2 class="pkg-group">커플과 관계</h2>
+    <div class="pkg-rows">
+      <div class="pkg-row">
+        <div><h3>커플 핏</h3><p>같은 이유로 자꾸 다투는 커플, 예비부부</p></div>
+        <p class="pkg-row-tests">TCI 2인, KiRi 2인, SCT 포함</p>
+        <div class="pkg-row-price" data-pkg-price="pkg_couple"></div>
+        <button type="button" class="pkg-row-more" data-pkg="pkg_couple">구성 보기</button>
+        <button type="button" class="btn-quick-cart" data-add-pkg="pkg_couple">담기</button>
       </div>
-
-      <div class="pkg-small-card reveal" data-pkg="pkg_burnout">
-        <div class="pkg-small-top">
-          <div class="pkg-small-icon">🔥</div>
-          <div>
-            <div class="pkg-small-title">직장인 번아웃 케어 패키지</div>
-            <div class="pkg-small-who">번아웃 진단부터 원인 이해·회복까지</div>
-          </div>
-        </div>
-        <div class="pkg-small-tests">
-          <span class="tag tag-brown">IEEJ</span>
-          <span class="tag tag-green">TCI</span>
-          <span class="tag tag-brown">RS 회복탄력성</span>
-        </div>
-        <div class="pkg-small-more">상세 보기 →</div>
+      <div class="pkg-row">
+        <div><h3>관계 패턴 분석</h3><p>혼자서 관계 문제를 살펴보고 싶은 분</p></div>
+        <p class="pkg-row-tests">TCI, KiRi</p>
+        <div class="pkg-row-price" data-pkg-price="pkg_relation1"></div>
+        <button type="button" class="pkg-row-more" data-pkg="pkg_relation1">구성 보기</button>
+        <button type="button" class="btn-quick-cart" data-add-pkg="pkg_relation1">담기</button>
       </div>
+    </div>
 
-      <div class="pkg-small-card reveal" data-pkg="pkg_univ">
-        <div class="pkg-small-top">
-          <div class="pkg-small-icon">🏛️</div>
-          <div>
-            <div class="pkg-small-title">대학생 적응 케어 패키지</div>
-            <div class="pkg-small-who">대학생활 심리 상태를 한번에</div>
-          </div>
-        </div>
-        <div class="pkg-small-tests">
-          <span class="tag tag-brown">CAT-2</span>
-          <span class="tag tag-green">MindFit</span>
-          <span class="tag tag-brown">RS 회복탄력성</span>
-        </div>
-        <div class="pkg-small-more">상세 보기 →</div>
+    <h2 class="pkg-group">학생과 직장인</h2>
+    <div class="pkg-rows">
+      <div class="pkg-row">
+        <div><h3>진로·전공 설계</h3><p>진로를 고민하는 고등학생·대학생</p></div>
+        <p class="pkg-row-tests">KCMII-2, CST, TCI</p>
+        <div class="pkg-row-price" data-pkg-price="pkg_career"></div>
+        <button type="button" class="pkg-row-more" data-pkg="pkg_career">구성 보기</button>
+        <button type="button" class="btn-quick-cart" data-add-pkg="pkg_career">담기</button>
       </div>
-
+      <div class="pkg-row">
+        <div><h3>대학생 적응 케어</h3><p>대학 생활 적응이 어려운 분</p></div>
+        <p class="pkg-row-tests">CAT-2, MindFit, RS</p>
+        <div class="pkg-row-price" data-pkg-price="pkg_univ"></div>
+        <button type="button" class="pkg-row-more" data-pkg="pkg_univ">구성 보기</button>
+        <button type="button" class="btn-quick-cart" data-add-pkg="pkg_univ">담기</button>
+      </div>
+      <div class="pkg-row">
+        <div><h3>직장인 번아웃 케어</h3><p>일 때문에 지친 직장인</p></div>
+        <p class="pkg-row-tests">IEEJ, TCI, RS</p>
+        <div class="pkg-row-price" data-pkg-price="pkg_burnout"></div>
+        <button type="button" class="pkg-row-more" data-pkg="pkg_burnout">구성 보기</button>
+        <button type="button" class="btn-quick-cart" data-add-pkg="pkg_burnout">담기</button>
+      </div>
     </div>
   </div>
 </section>
 
 <footer class="footer">
-  <div class="container">
-    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
-      <span style="color:#fff; font-weight:700;"><img src="../assets/logo.png" alt="" class="bear-mini"> 똑심마인드</span>
-      <div style="display:flex; gap:20px; flex-wrap:wrap;">
-        <a href="../index.html" style="color:rgba(255,255,255,.7); font-size:.85rem;">홈으로</a>
-        <a href="tests.html" style="color:rgba(255,255,255,.7); font-size:.85rem;">전체 검사</a>
-        <a data-store="store" href="https://kmong.com/gig/766983" target="_blank" rel="noopener noreferrer" style="color:rgba(255,255,255,.7); font-size:.85rem;">문의하기</a>
-      </div>
-    </div>
-    <div class="footer-bottom"><p>© 2026 똑심마인드. All rights reserved.</p></div>
+  <div class="container footer-row">
+    <p>© 2026 똑심마인드</p>
+    <nav>
+      <a href="https://www.instagram.com/talk_sim_mind/" rel="noopener noreferrer" target="_blank">인스타그램</a>
+      <a href="https://www.youtube.com/@talk_sim_mind" rel="noopener noreferrer" target="_blank">유튜브</a>
+      <a href="https://talksimmind.tistory.com/" target="_blank" rel="noopener noreferrer">블로그</a>
+    </nav>
   </div>
 </footer>
-
 <!-- PACKAGE MODAL -->
 <div class="pkg-overlay" id="pkgModalOverlay">
   <div class="pkg-modal-card">
     <button class="pkg-modal-close" id="pkgModalClose">×</button>
     <div class="pkg-modal-head">
-      <div class="pkg-modal-icon" id="pkgMIcon">🌟</div>
       <h3 id="pkgMTitle">패키지명</h3>
       <div class="pkg-modal-head-tags" id="pkgMTags"></div>
     </div>
     <div class="pkg-modal-body">
       <div class="pkg-why-box">
-        <h4>왜 이 조합인가요?</h4>
+        <h4>이렇게 묶은 이유</h4>
         <p id="pkgMWhy"></p>
       </div>
       <div id="pkgMSteps"></div>
-      <div id="pkgMPrice" style="display:none;flex-wrap:wrap;align-items:center;gap:10px;margin:20px 0 0;padding:16px;background:var(--beige);border-radius:12px;"></div>
-      <a href="#" id="pkgMCta" target="_blank" rel="noopener noreferrer" class="btn btn-green" style="width:100%;justify-content:center;margin-top:20px;">문의하기
-      </a>
+      <div id="pkgMPrice" style="display:none;flex-wrap:wrap;align-items:center;gap:10px;margin:20px 0 0;"></div>
+      <div id="pkgMActions"></div>
     </div>
   </div>
 </div>
 
-<script src="../js/links.js"></script>
-<script src="../js/main.js"></script>
-<script>
-/* 성장·양육 연령별 패키지 가격 렌더링 */
-document.addEventListener('DOMContentLoaded', () => {
-  function renderAgePkgPrice(elId, testKeys) {
-    const el = document.getElementById(elId);
-    if (!el || typeof computePkgPrice === 'undefined') return;
-    const { total, discounted, rate } = computePkgPrice(testKeys);
-    const pct = Math.round(rate * 100);
-    el.innerHTML = pct > 0
-      ? `<span class="pkg-age-orig">₩${total.toLocaleString('ko-KR')}</span>`
-        + `<span class="pkg-age-disc">₩${discounted.toLocaleString('ko-KR')}</span>`
-        + `<span class="pkg-age-pct">${pct}% 할인</span>`
-      : `<span class="pkg-age-disc">₩${total.toLocaleString('ko-KR')}</span>`;
-  }
-  renderAgePkgPrice('priceInfant', ['sts', 'pat']);
-  renderAgePkgPrice('priceElem', ['tci', 'rs', 'pat']);
-  renderAgePkgPrice('priceSchool', ['tci', 'pai', 'pat']);
-});
-</script>
+<script src="../js/links.js?v=20261229b"></script>
+<script src="../js/main.js?v=20261229b"></script>
 </body>
 </html>

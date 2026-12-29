@@ -5,332 +5,91 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>검사 담기 — 똑심마인드</title>
-  <meta name="description" content="원하는 심리검사를 선택하고 할인 가격을 바로 확인하세요. 2개 2~5% · 3개 7~10% · 4개 이상 12~15% 할인 (TCI 포함 시 낮은 쪽).">
+  <title>검사 담기 | 똑심마인드</title>
+  <meta name="description" content="원하는 심리검사를 골라 할인된 가격을 확인하세요. 2개 이상 담으면 2~15% 할인됩니다.">
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/style.css?v=20261229b">
   <style>
-    .cart-hero {
-      background: linear-gradient(135deg, var(--beige) 0%, var(--beige-dark) 100%);
-      padding: 48px 0 32px; text-align: center;
-    }
-    .cart-hero h1 { color: var(--brown-dark); margin-bottom: 10px; }
-    .cart-hero p  { max-width: 520px; margin: 0 auto; }
+    .cart-hero { padding: 36px 0 0; }
+    .cart-hero h1 { margin-bottom: 12px; }
+    .cart-hero p { max-width: 44em; }
+    .cart-rule { margin-top: 6px; font-size: .93rem; }
+    .discount-badges { display: flex; flex-wrap: wrap; gap: 4px 28px; margin-top: 16px; font-size: .95rem; }
+    .disc-badge { color: var(--text-muted); border-bottom: 3px solid transparent; padding-bottom: 3px; }
+    .disc-badge.active { color: var(--text); font-weight: 700; border-color: var(--green); }
+    .cart-layout { display: grid; grid-template-columns: minmax(0, 1fr) 350px; gap: 56px; align-items: start; padding: 36px 0 72px; }
 
-    .discount-badges {
-      display: flex; justify-content: center; gap: 8px; flex-wrap: wrap;
-      margin: 20px 0 0;
-    }
-    .disc-badge {
-      background: var(--white); border-radius: 50px;
-      padding: 7px 16px; font-size: .82rem; font-weight: 700;
-      box-shadow: var(--shadow); color: var(--text-muted);
-      border: 2px solid transparent; transition: var(--transition);
-    }
-    .disc-badge.active { border-color: var(--green); color: var(--green); background: #f0faf4; }
+    .cart-tab-bar { display: flex; gap: 28px; border-bottom: 1px solid var(--brown-light); margin-bottom: 16px; }
+    .cart-tab { padding: 10px 0; margin-bottom: -1px; background: none; border: 0; border-bottom: 3px solid transparent; font-size: 1.05rem; font-weight: 700; color: var(--text-muted); cursor: pointer; }
+    .cart-tab.active { color: var(--text); border-color: var(--green); }
+    .cart-tip { font-size: .93rem; margin-bottom: 10px; }
 
-    .cart-layout {
-      display: grid;
-      grid-template-columns: 1fr 360px;
-      gap: 28px;
-      align-items: start;
-      padding: 40px 0 64px;
-    }
+    .test-row, .pkg-select-card { display: flex; align-items: center; gap: 14px; padding: 14px 0; border-top: 1px solid var(--beige-dark); cursor: pointer; }
+    .test-row:hover .test-row-name, .pkg-select-card:hover .pkg-select-card-name { color: var(--green); }
+    .test-row-check, .pkg-select-check { width: 24px; height: 24px; flex-shrink: 0; border: 2px solid var(--brown-light); border-radius: 3px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: .9rem; font-weight: 700; }
+    .test-row.selected .test-row-check, .pkg-select-card.active .pkg-select-check { background: var(--green); border-color: var(--green); }
+    .test-row-info, .pkg-select-card-info { flex: 1; min-width: 0; }
+    .test-row-name, .pkg-select-card-name { font-weight: 700; }
+    .test-row-desc, .pkg-select-card-tests { font-size: .9rem; color: var(--text-muted); }
+    .test-row-price, .pkg-select-card-price { text-align: right; flex-shrink: 0; }
+    .price-main, .pkg-final-price { font-weight: 900; }
+    .free-badge, .best-badge, .review-free-badge, .pkg-disc-badge { font-size: .84rem; font-weight: 700; color: var(--green); }
+    .best-badge { margin-left: 6px; }
+    .detail-link { display: block; font-size: .86rem; color: var(--text-muted); text-decoration: underline; text-underline-offset: 3px; padding: 4px 0; }
+    .pkg-orig-price { font-size: .86rem; color: var(--text-muted); text-decoration: line-through; }
 
-    /* ── 탭 바 ── */
-    .cart-tab-bar {
-      display: flex; gap: 0; margin-bottom: 20px;
-      border-bottom: 2px solid var(--beige-dark);
-    }
-    .cart-tab {
-      flex: 1; padding: 13px 8px; text-align: center; font-weight: 700;
-      cursor: pointer; font-size: .88rem; color: var(--text-muted);
-      border-bottom: 3px solid transparent; margin-bottom: -2px;
-      transition: var(--transition); background: none; border-top: none;
-      border-left: none; border-right: none; font-family: inherit;
-    }
-    .cart-tab.active { color: var(--green); border-bottom-color: var(--green); }
-    .cart-tab:hover:not(.active) { color: var(--text); }
+    .qty-ctrl { display: flex; align-items: center; justify-content: flex-end; gap: 4px; margin-top: 4px; }
+    .qty-btn { width: 34px; height: 34px; border: 1px solid var(--brown-light); border-radius: var(--radius); background: #fff; font-size: 1.05rem; line-height: 1; cursor: pointer; }
+    .qty-btn:hover { border-color: var(--text); }
+    .qty-num { min-width: 28px; text-align: center; font-weight: 700; }
+    .pkg-qty-row { display: flex; align-items: center; justify-content: flex-end; gap: 4px; padding: 0 0 12px; }
+    .pkg-qty-row .qty-label { font-size: .88rem; color: var(--text-muted); margin-right: 6px; }
 
-    /* ── 검사 목록 ── */
-    .test-list { display: flex; flex-direction: column; gap: 10px; }
-    .test-row {
-      background: var(--white); border-radius: var(--radius);
-      padding: 16px 20px; box-shadow: var(--shadow);
-      display: flex; align-items: center; gap: 14px;
-      cursor: pointer; transition: var(--transition);
-      border: 2px solid transparent;
-    }
-    .test-row:hover { border-color: var(--beige-dark); transform: translateY(-1px); }
-    .test-row.selected { border-color: var(--green); background: #f4faf6; }
-    .test-row.free-test { border-style: dashed; }
-    .test-row.free-test.selected { border-style: solid; }
-
-    .test-row-check {
-      width: 22px; height: 22px; border-radius: 6px;
-      border: 2px solid var(--beige-dark); background: var(--beige);
-      display: flex; align-items: center; justify-content: center;
-      flex-shrink: 0; transition: var(--transition); font-size: .85rem;
-      color: #fff;
-    }
-    .test-row.selected .test-row-check { background: var(--green); border-color: var(--green); }
-
-    .test-row-icon { font-size: 1.5rem; flex-shrink: 0; }
-    .test-row-info { flex: 1; min-width: 0; }
-    .test-row-name { font-weight: 700; color: var(--brown-dark); font-size: .92rem; }
-    .test-row-desc { font-size: .78rem; color: var(--text-muted); margin-top: 2px; }
-
-    .test-row-price { text-align: right; flex-shrink: 0; }
-    .price-main { font-size: 1rem; font-weight: 900; color: var(--brown); }
-    .free-badge {
-      display: inline-block; background: var(--green); color: #fff;
-      font-size: .7rem; font-weight: 700; padding: 3px 9px;
-      border-radius: 20px;
-    }
-    .detail-link {
-      display: block; font-size: .7rem; color: var(--green);
-      text-decoration: underline; margin-top: 3px;
-    }
-
-    /* ── 수량 컨트롤 ── */
-    .qty-ctrl {
-      display: flex; align-items: center; gap: 6px;
-      margin-top: 4px; justify-content: flex-end;
-    }
-    .qty-btn {
-      width: 26px; height: 26px; border-radius: 6px;
-      border: 1.5px solid var(--beige-dark); background: var(--beige);
-      cursor: pointer; font-size: 1rem; font-weight: 700;
-      display: flex; align-items: center; justify-content: center;
-      transition: var(--transition); color: var(--text); font-family: inherit;
-      line-height: 1;
-    }
-    .qty-btn:hover { border-color: var(--green); color: var(--green); background: #f0faf4; }
-    .qty-num {
-      min-width: 18px; text-align: center; font-weight: 700;
-      font-size: .88rem; color: var(--brown-dark);
-    }
-
-    /* ── 패키지 선택 ── */
     .pkg-line-section { margin-bottom: 28px; }
-    .pkg-line-label-sm {
-      font-size: .72rem; font-weight: 700; color: var(--brown);
-      text-transform: uppercase; letter-spacing: .1em;
-      margin-bottom: 10px; padding-left: 2px;
-    }
-    .pkg-select-grid { display: flex; flex-direction: column; gap: 8px; }
-    .pkg-select-card {
-      background: var(--white); border-radius: var(--radius);
-      padding: 14px 18px; box-shadow: var(--shadow);
-      cursor: pointer; transition: var(--transition);
-      border: 2px solid transparent; display: flex; align-items: center; gap: 14px;
-    }
-    .pkg-select-card:hover { border-color: var(--beige-dark); transform: translateY(-1px); }
-    .pkg-select-card.active { border-color: var(--green); background: #f4faf6; }
-    .pkg-select-card-icon { font-size: 1.4rem; flex-shrink: 0; }
-    .pkg-select-card-info { flex: 1; min-width: 0; }
-    .pkg-select-card-name { font-weight: 700; color: var(--brown-dark); font-size: .9rem; }
-    .pkg-select-card-tests { font-size: .73rem; color: var(--text-muted); margin-top: 2px; }
-    .pkg-select-card-price { text-align: right; flex-shrink: 0; }
-    .pkg-summary-name {
-      font-weight: 700; font-size: .92rem; color: var(--brown-dark);
-      margin-bottom: 8px;
-    }
+    .pkg-line-label-sm { font-weight: 900; margin-bottom: 8px; }
 
-    /* ── 우측 요약 패널 ── */
-    .cart-summary {
-      background: var(--white); border-radius: var(--radius);
-      padding: 24px; box-shadow: var(--shadow);
-      position: sticky; top: 80px;
-    }
-    .cart-summary h3 { color: var(--brown-dark); margin-bottom: 16px; font-size: 1rem; }
-
-    .summary-rows { border-top: 1px solid var(--beige-dark); padding-top: 12px; min-height: 48px; }
-    .summary-row {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 7px 0; font-size: .85rem;
-      border-bottom: 1px solid var(--beige-dark);
-    }
-    .summary-row-name { font-weight: 600; color: var(--text); }
-    .summary-row-price { font-weight: 700; color: var(--brown); white-space: nowrap; }
-    .summary-row.free-row .summary-row-price { color: var(--green); }
-    .pkg-summary-name { display:flex; justify-content:space-between; align-items:center; gap:8px; }
-    .summary-row { align-items:center; }
-    .summary-row-name { flex:1; }
-    .rm-x { flex:none; width:24px; height:24px; margin-left:8px; border:none; border-radius:50%; background:var(--beige-dark); color:var(--text-muted); font-size:1rem; line-height:24px; text-align:center; cursor:pointer; padding:0; font-family:inherit; transition:var(--transition); }
-    .rm-x:hover { background:var(--green); color:#fff; }
-    .summary-empty { color: var(--text-muted); font-size: .85rem; padding: 12px 0; }
-
-    .summary-total-area {
-      margin-top: 14px; padding-top: 14px;
-      border-top: 2px solid var(--brown-light);
-    }
-    .summary-line {
-      display: flex; justify-content: space-between;
-      font-size: .85rem; color: var(--text-muted); margin-bottom: 5px;
-    }
-    .summary-discount-line {
-      display: flex; justify-content: space-between;
-      font-size: .85rem; color: var(--green); font-weight: 700; margin-bottom: 5px;
-    }
-    .summary-final {
-      display: flex; justify-content: space-between; align-items: baseline;
-      margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--beige-dark);
-    }
-    .summary-final-label { font-weight: 700; color: var(--brown-dark); }
-    .summary-final-price { font-weight: 900; color: var(--brown); font-size: 1.4rem; }
-
-    .tier-strip {
-      display: flex; gap: 4px; flex-wrap: wrap; margin: 12px 0;
-    }
-    .tier-chip {
-      flex: 1; text-align: center; border-radius: 6px; padding: 5px 4px;
-      font-size: .7rem; font-weight: 600; background: var(--beige);
-      color: var(--text-muted); border: 1px solid var(--beige-dark);
-    }
-    .tier-chip.current { background: var(--green); color: #fff; border-color: var(--green); }
-
-    /* ── 문의 메시지 박스 ── */
-    .msg-box {
-      margin-top: 14px; padding: 14px;
-      background: var(--beige); border-radius: var(--radius-sm);
-      border: 1.5px solid var(--beige-dark);
-      display: none;
-    }
-    .msg-box.show { display: block; }
-    .msg-label {
-      font-size: .75rem; font-weight: 700; color: var(--brown);
-      margin-bottom: 8px; display: flex; align-items: center; gap: 6px;
-    }
-    .msg-text {
-      font-size: .82rem; line-height: 1.7; color: var(--text);
-      background: var(--white); border-radius: 8px;
-      padding: 10px 12px; border: 1px solid var(--beige-dark);
-      word-break: keep-all; white-space: pre-wrap;
-      user-select: all;
-    }
-    .btn-copy {
-      width: 100%; margin-top: 10px; padding: 11px;
-      border-radius: 50px; font-size: .88rem; font-weight: 700;
-      cursor: pointer; border: 2px solid var(--green); background: var(--white);
-      color: var(--green); transition: var(--transition);
-      display: flex; align-items: center; justify-content: center; gap: 6px;
-      font-family: inherit;
-    }
-    .btn-copy:hover { background: var(--green); color: #fff; }
-    .btn-copy.copied { background: var(--green); color: #fff; pointer-events: none; }
-
-    .btn-inquiry {
-      width: 100%; margin-top: 10px; padding: 13px;
-      border-radius: 50px; font-size: .95rem; font-weight: 700;
-      cursor: pointer; border: none; background: var(--green);
-      color: #fff; transition: var(--transition);
-      display: flex; align-items: center; justify-content: center; gap: 8px;
-      text-decoration: none; font-family: inherit;
-    }
-    .btn-inquiry:hover { background: #3a6647; transform: translateY(-1px); }
-    .btn-inquiry.disabled { opacity: .45; pointer-events: none; }
-
-    .sct-note {
-      font-size: .75rem; color: var(--text-muted);
-      text-align: center; margin-top: 10px; line-height: 1.5;
-    }
-
-    /* ── Review Pledge (SCT 하위 인라인) ── */
-    .sct-pledge-wrap {
-      display: none;
-      padding-left: 48px;
-      margin-top: -2px;
-    }
+    .sct-pledge-wrap { display: none; padding: 0 0 14px 38px; }
     .sct-pledge-wrap.open { display: block; }
-    .review-pledge-inline {
-      background: #f0fdf4; border: 2px solid var(--green);
-      border-top: none;
-      border-radius: 0 0 12px 12px;
-      padding: 12px 16px;
-    }
-    .review-pledge-inline label {
-      display: flex; align-items: flex-start; gap: 10px; cursor: pointer;
-    }
-    .review-pledge-inline input[type="checkbox"] {
-      margin-top: 3px; accent-color: var(--green);
-      width: 17px; height: 17px; flex-shrink: 0; cursor: pointer;
-    }
-    .review-pledge-title { font-weight: 700; color: var(--green); font-size: .85rem; }
-    .review-pledge-sub   { font-size: .73rem; color: var(--text-muted); margin-top: 2px; line-height: 1.5; }
+    .review-pledge-inline { background: var(--beige); padding: 12px 16px; }
+    .review-pledge-inline label { display: flex; gap: 10px; cursor: pointer; }
+    .review-pledge-inline input { width: 18px; height: 18px; margin-top: 4px; flex-shrink: 0; accent-color: var(--green); }
+    .review-pledge-title { font-weight: 700; font-size: .95rem; }
+    .review-pledge-sub { font-size: .88rem; color: var(--text-muted); }
 
-    /* ── BEST badge ── */
-    .best-badge {
-      display: inline-block; background: var(--brown); color: #fff;
-      font-size: .62rem; font-weight: 700; padding: 2px 7px;
-      border-radius: 20px; vertical-align: middle; margin-left: 5px;
-    }
+    .cart-summary { position: sticky; top: 84px; border-top: 4px solid var(--text); padding-top: 16px; }
+    .cart-summary h3 { font-size: 1.15rem; font-weight: 900; margin-bottom: 8px; }
+    .summary-row, .pkg-summary-name { display: flex; align-items: center; gap: 8px; padding: 6px 0; font-size: .95rem; }
+    .pkg-summary-name { font-weight: 700; justify-content: space-between; }
+    .summary-row-name { flex: 1; }
+    .summary-row-price { font-weight: 700; white-space: nowrap; }
+    .free-row .summary-row-price { color: var(--green); }
+    .rm-x { width: 32px; height: 32px; flex: none; border: 0; background: none; font-size: 1.2rem; color: var(--text-muted); cursor: pointer; }
+    .rm-x:hover { color: var(--green); }
+    .summary-empty { color: var(--text-muted); padding: 8px 0 12px; }
+    .pkg-section-divider { border: 0; border-top: 1px solid var(--beige-dark); margin: 6px 0; }
+    .tier-strip { display: flex; justify-content: space-between; gap: 8px; margin: 12px 0 0; padding: 10px 0; border-top: 1px solid var(--beige-dark); font-size: .84rem; color: var(--text-muted); }
+    .tier-chip.current { color: var(--green); font-weight: 700; }
+    .summary-total-area { border-top: 1px solid var(--text); padding-top: 12px; }
+    .summary-line, .summary-discount-line { display: flex; justify-content: space-between; font-size: .95rem; margin-bottom: 4px; color: var(--text-muted); }
+    .summary-discount-line { color: var(--green); }
+    .summary-final { display: flex; justify-content: space-between; align-items: baseline; margin-top: 8px; }
+    .summary-final-label { font-weight: 700; }
+    .summary-final-price { font-size: 1.6rem; font-weight: 900; letter-spacing: -.03em; }
+    .msg-box { display: none; margin-top: 18px; }
+    .msg-box.show { display: block; }
+    .msg-label { font-size: .9rem; font-weight: 700; margin-bottom: 6px; }
+    .msg-text { background: var(--beige); padding: 12px 14px; font-size: .92rem; white-space: pre-wrap; user-select: all; }
+    .btn-copy, .btn-inquiry { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 48px; margin-top: 10px; border-radius: var(--radius); font-size: 1rem; font-weight: 700; cursor: pointer; }
+    .btn-copy { background: #fff; border: 1px solid var(--text); }
+    .btn-copy:hover, .btn-copy.copied { background: var(--beige); }
+    .btn-inquiry { background: var(--green); color: #fff; }
+    .btn-inquiry:hover { background: var(--green-dark); }
+    .btn-inquiry.disabled { background: var(--beige-dark); color: var(--text-muted); pointer-events: none; }
+    .sct-note { font-size: .88rem; margin-top: 8px; }
 
-    /* ── SCT 리뷰 무료 배지 ── */
-    .review-free-badge {
-      display: inline-block; background: var(--green); color: #fff;
-      font-size: .68rem; font-weight: 700; padding: 3px 9px;
-      border-radius: 20px; line-height: 1.4;
-    }
-    .test-row.sct-row { border-color: var(--green); border-style: dashed; }
-    .test-row.sct-row.selected { border-style: solid; background: #f0fdf4; }
-    .sct-row .test-row-desc { color: var(--green); font-weight: 600; }
-
-    /* ── 패키지 카드 가격 표시 ── */
-    .pkg-orig-price {
-      font-size: .72rem; color: var(--text-muted);
-      text-decoration: line-through; text-align: right;
-    }
-    .pkg-disc-badge {
-      display: inline-block; font-size: .68rem; font-weight: 700;
-      color: var(--green); background: #e8f7ee;
-      border-radius: 10px; padding: 1px 7px; margin: 1px 0;
-    }
-    .pkg-final-price {
-      font-size: 1rem; font-weight: 900; color: var(--green);
-    }
-    .pkg-select-check {
-      width: 22px; height: 22px; border-radius: 6px;
-      border: 2px solid var(--beige-dark); background: var(--beige);
-      display: flex; align-items: center; justify-content: center;
-      flex-shrink: 0; transition: var(--transition); font-size: .85rem;
-      color: #fff;
-    }
-    .pkg-select-card.active .pkg-select-check {
-      background: var(--green); border-color: var(--green);
-    }
-    .pkg-subtotal-row {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 5px 0 8px; margin-bottom: 4px;
-      border-top: 1px dashed var(--beige-dark);
-      font-size: .82rem; color: var(--text-muted);
-    }
-    .pkg-subtotal-row span:last-child {
-      font-weight: 700; color: var(--brown);
-    }
-    .pkg-section-divider {
-      border: none; border-top: 2px solid var(--beige-dark); margin: 10px 0 8px;
-    }
-
-    /* ── 패키지 수량 행 (카드 아래 상시 표시) ── */
-    .pkg-qty-row {
-      display: flex; align-items: center; gap: 8px;
-      padding: 6px 14px 6px;
-      background: var(--beige); border-radius: 0 0 var(--radius) var(--radius);
-      border: 1.5px solid var(--beige-dark); border-top: none;
-      margin-bottom: 4px;
-    }
-    .pkg-qty-row .qty-label { font-size: .75rem; color: var(--text-muted); flex: 1; }
-    .pkg-qty-row .qty-num { min-width: 22px; text-align: center; font-weight: 700; color: var(--brown-dark); font-size: .88rem; }
-
-    @media (max-width: 800px) {
-      .cart-layout { grid-template-columns: 1fr; }
+    @media (max-width: 860px) {
+      .cart-layout { grid-template-columns: 1fr; gap: 40px; padding: 28px 0 56px; }
       .cart-summary { position: static; }
-    }
-    @media (max-width: 480px) {
-      .test-row { padding: 12px 14px; gap: 10px; }
-      .test-row-icon { font-size: 1.3rem; }
-      .test-row-desc { display: none; }
     }
   </style>
 </head>
@@ -340,11 +99,11 @@
   <div class="gnb-inner">
     <a href="../index.html" class="gnb-logo"><img src="../assets/logo.png" alt="" class="bear-mini"> 똑심마인드</a>
     <div class="gnb-menu">
-      <a href="../index.html">맞춤 검사 찾기</a>
+      <a href="../index.html?quiz=1">맞춤 추천</a>
       <a href="packages.html">패키지</a>
       <a href="tests.html">전체 검사</a>
       <a href="cart.html">장바구니</a>
-      <a href="https://5344-lang.github.io/kids/" class="gnb-kids">키즈 ↗</a>
+      <a href="https://5344-lang.github.io/kids/" class="gnb-kids">키즈</a>
       <a data-store="store" href="https://kmong.com/gig/766983" target="_blank" rel="noopener noreferrer" class="gnb-store-btn">문의하기</a>
     </div>
     <button type="button" class="gnb-mobile-cta" data-quiz-open>맞춤 추천</button>
@@ -352,26 +111,23 @@
   </div>
 </nav>
 <div class="mobile-menu" id="mobileMenu">
-  <a href="../index.html">맞춤 검사 찾기</a>
   <a href="packages.html">패키지</a>
   <a href="tests.html">전체 검사</a>
   <a href="cart.html">장바구니</a>
-  <a href="https://5344-lang.github.io/kids/" class="gnb-kids">키즈 ↗</a>
+  <a href="https://5344-lang.github.io/kids/" class="gnb-kids">키즈</a>
   <a data-store="store" href="https://kmong.com/gig/766983" target="_blank" rel="noopener noreferrer">문의하기</a>
 </div>
 
 <!-- HERO -->
 <section class="cart-hero">
   <div class="container">
-    <div class="breadcrumb" style="justify-content:center;display:flex;margin-bottom:12px;">
-      <a href="../index.html" style="color:var(--brown);">홈</a>&nbsp;›&nbsp;검사 담기
-    </div>
-    <h1>검사 담기</h1>
-    <p>원하는 검사를 선택 → 가격 확인 → 문의 내용 복사 → 크몽에서 결제 문의<br><small style="color:var(--text-muted);">2개 이상 구매 시 2~15% 할인 적용 (TCI 포함 시 3%p 낮게 적용) · 크몽 세트와 구성이 같으면 크몽 세트 금액으로 적용</small></p>
+    <h1>장바구니</h1>
+    <p>검사를 고르면 가격이 바로 계산됩니다. 문의 내용을 복사해 크몽에 붙여 넣으시면 결제를 도와드려요.</p>
+    <p class="cart-rule">TCI가 들어가면 할인율이 3%p 낮습니다. 크몽 세트와 구성이 같으면 크몽 세트 금액으로 계산합니다.</p>
     <div class="discount-badges">
-      <div class="disc-badge" id="badge2">2개 &nbsp;2~5% 할인</div>
-      <div class="disc-badge" id="badge3">3개 &nbsp;7~10% 할인</div>
-      <div class="disc-badge" id="badge4">4개 이상 &nbsp;12~15% 할인</div>
+      <div class="disc-badge" id="badge2">2개 2~5% 할인</div>
+      <div class="disc-badge" id="badge3">3개 7~10% 할인</div>
+      <div class="disc-badge" id="badge4">4개 이상 12~15% 할인</div>
     </div>
   </div>
 </section>
@@ -388,40 +144,37 @@
 
       <!-- 단품 패널 -->
       <div id="panel-unit">
-        <p style="font-size:.85rem;color:var(--text-muted);margin-bottom:14px;">검사를 클릭해서 담으세요. 수량도 조정할 수 있어요.</p>
+        <p class="cart-tip">검사를 누르면 담깁니다. 두 명 이상이면 수량을 늘려 주세요.</p>
         <div class="test-list" id="testList"></div>
       </div>
 
       <!-- 패키지 패널 -->
       <div id="panel-pkg" style="display:none;">
-        <p style="font-size:.85rem;color:var(--text-muted);margin-bottom:14px;">패키지를 선택하면 구성 검사와 할인 가격을 바로 확인할 수 있어요.</p>
+        <p class="cart-tip">패키지를 누르면 담깁니다.</p>
         <!-- SCT 단품 (패키지 탭 상단 고정) -->
         <div style="margin-bottom:20px;">
-          <div class="pkg-line-label-sm">🎁 추가 증정</div>
-          <div id="pkg-sct-row" class="test-row sct-row" data-key="sct" onclick="handleRowClick('sct')" style="margin-top:8px;">
+                    <div id="pkg-sct-row" class="test-row sct-row" data-key="sct" onclick="handleRowClick('sct')" style="margin-top:8px;">
             <div class="test-row-check" id="pkg-sct-check"></div>
-            <div class="test-row-icon">💬</div>
             <div class="test-row-info">
-              <div class="test-row-name">SCT 문장완성검사 <span class="best-badge" style="background:var(--green);">🎁 증정</span></div>
-              <div class="test-row-desc">다른 검사 구매 시 리뷰 참여하면 무료 증정!</div>
+              <div class="test-row-name">SCT 문장완성검사 <span class="best-badge">리뷰 약속 시 무료</span></div>
             </div>
             <div class="test-row-price">
-              <span class="price-main" id="pkg-sct-price">₩5,000</span>
-              <a class="detail-link" href="sct.html" onclick="event.stopPropagation()">상세보기</a>
+              <span class="price-main" id="pkg-sct-price">5,000원</span>
+              <a class="detail-link" href="sct.html" onclick="event.stopPropagation()">설명</a>
             </div>
           </div>
           <!-- SCT 리뷰 약속 패널 (패키지 탭용) -->
           <div class="sct-pledge-wrap" id="pkg-sct-pledge-wrap">
             <div class="review-pledge-inline">
               <div id="pkg-sct-pledge-unavail">
-                <div class="review-pledge-title" style="color:var(--text-muted);">🎁 패키지를 함께 담으면 무료 증정</div>
-                <div class="review-pledge-sub">패키지를 1개 이상 선택 후 리뷰 약속 시 SCT를 <strong>무료</strong>로 드립니다.</div>
+                <div class="review-pledge-title" style="color:var(--text-muted);">패키지를 함께 담으면 무료로 드려요</div>
+                <div class="review-pledge-sub">패키지를 1개 이상 담고 리뷰를 약속하시면 됩니다.</div>
               </div>
               <label id="pkg-sct-pledge-avail" style="display:none;">
                 <input type="checkbox" id="pkgReviewPledge" onchange="toggleReviewPledge(this)">
                 <div>
-                  <div class="review-pledge-title">🎁 리뷰 참여 시 SCT 무료 증정 (-₩5,000)</div>
-                  <div class="review-pledge-sub">검사 결과 수령 후 크몽에 정성스러운 리뷰를 남겨 주시면 SCT 문장완성검사를 <strong>완전 무료</strong>로 드립니다.</div>
+                  <div class="review-pledge-title">리뷰를 약속하고 SCT 무료로 받기 (-5,000원)</div>
+                  <div class="review-pledge-sub">결과지를 받으신 뒤 크몽에 리뷰를 남겨 주시면 됩니다.</div>
                 </div>
               </label>
             </div>
@@ -446,29 +199,29 @@
         <div class="summary-total-area">
           <div class="summary-line">
             <span>정가 합계</span>
-            <span id="subtotalEl">₩0</span>
+            <span id="subtotalEl">0원</span>
           </div>
           <div class="summary-discount-line" id="discountRow" style="display:none;">
             <span id="discountLabel">할인</span>
             <span id="discountEl"></span>
           </div>
           <div class="summary-discount-line" id="reviewDiscRow" style="display:none;">
-            <span>리뷰 약속 할인 🎁</span>
-            <span id="reviewDiscEl">-₩5,000</span>
+            <span>리뷰 약속 할인 </span>
+            <span id="reviewDiscEl">-5,000원</span>
           </div>
           <div class="summary-discount-line" id="charmDiscRow" style="display:none;">
-            <span>추가 할인 ✂️</span>
+            <span>추가 할인 </span>
             <span id="charmDiscEl"></span>
           </div>
           <div class="summary-final">
             <span class="summary-final-label">최종 금액</span>
-            <span class="summary-final-price" id="finalEl">₩0</span>
+            <span class="summary-final-price" id="finalEl">0원</span>
           </div>
         </div>
 
         <!-- 문의 메시지 -->
         <div class="msg-box show" id="msgBox">
-          <div class="msg-label">💬 아래 내용을 복사해서 크몽에 붙여넣으세요</div>
+          <div class="msg-label">아래 내용을 복사해서 크몽에 붙여넣으세요</div>
           <div class="msg-text" id="msgText"></div>
           <button class="btn-copy" id="btnCopy" onclick="copyMsg()">문의 내용 복사하기
           </button>
@@ -478,57 +231,42 @@
       <a href="https://kmong.com/gig/766983" target="_blank" rel="noopener noreferrer" id="btnInquiry"
          class="btn-inquiry disabled">결제 문의하기 (크몽)
       </a>
-      <p class="sct-note">결제는 크몽 페이지에서 진행합니다.</p>
     </div>
 
   </div>
 </div>
 
-<section class="cta-section" style="margin-top:0;">
-  <div class="container">
-    <h2>어떤 검사부터 시작할지 모르겠나요? 🔍</h2>
-    <p>2가지 질문으로 나에게 맞는 검사를 추천받으세요.</p>
-    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:8px;">
-      <a href="../index.html" class="btn btn-outline" style="color:#fff;border-color:#fff;">맞춤 검사 찾기 →</a>
-    </div>
-  </div>
-</section>
-
 <footer class="footer">
-  <div class="container">
-    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
-      <span style="color:#fff;font-weight:700;"><img src="../assets/logo.png" alt="" class="bear-mini"> 똑심마인드</span>
-      <div style="display:flex;gap:20px;flex-wrap:wrap;">
-        <a href="../index.html" style="color:rgba(255,255,255,.7);font-size:.85rem;">홈으로</a>
-        <a href="packages.html" style="color:rgba(255,255,255,.7);font-size:.85rem;">추천 패키지</a>
-        <a data-store="store" href="https://kmong.com/gig/766983" target="_blank" rel="noopener noreferrer" style="color:rgba(255,255,255,.7);font-size:.85rem;">문의하기</a>
-      </div>
-    </div>
-    <div class="footer-bottom"><p>© 2026 똑심마인드. All rights reserved.</p></div>
+  <div class="container footer-row">
+    <p>© 2026 똑심마인드</p>
+    <nav>
+      <a href="https://www.instagram.com/talk_sim_mind/" rel="noopener noreferrer" target="_blank">인스타그램</a>
+      <a href="https://www.youtube.com/@talk_sim_mind" rel="noopener noreferrer" target="_blank">유튜브</a>
+      <a href="https://talksimmind.tistory.com/" target="_blank" rel="noopener noreferrer">블로그</a>
+    </nav>
   </div>
 </footer>
-
-<script src="../js/links.js"></script>
-<script src="../js/main.js"></script>
+<script src="../js/links.js?v=20261229b"></script>
+<script src="../js/main.js?v=20261229b"></script>
 <script>
 // ── Data ─────────────────────────────────────────────────────────────
 const TESTS_CART = [
-  { key:'sct',    icon:'💬', name:'SCT 문장완성검사',              shortName:'SCT 문장완성검사',           desc:'다른 검사 구매 시 리뷰 참여하면 무료 증정!', href:'sct.html',   freeWithReview:true },
-  { key:'tci',    icon:'🧬', name:'TCI 기질 및 성격검사',          shortName:'TCI 기질 및 성격검사',       desc:'타고난 기질 + 성장한 성격 7차원 분석',     href:'tci.html',     best:true },
-  { key:'kocean', icon:'🌊', name:'K-OCEAN 5요인 성격검사',        shortName:'K-OCEAN 5요인 성격검사',     desc:'개방성·성실성·외향성·친화성·신경증',       href:'kocean.html' },
-  { key:'golden', icon:'✨', name:'GOLDEN 골든성격유형검사',        shortName:'GOLDEN 골든성격유형검사',    desc:'4가지 성격 유형 선호도 분석',              href:'golden.html',  best:true },
-  { key:'rs',     icon:'💚', name:'RS 회복탄력성검사',              shortName:'RS 회복탄력성검사',          desc:'심리적 회복 능력 측정',                    href:'rs.html' },
-  { key:'kiri',   icon:'🤝', name:'KiRi 통합적 대인관계검사',      shortName:'KiRi 대인관계검사',          desc:'대인관계 패턴과 핵심 욕구 분석',           href:'kiri.html' },
-  { key:'pai',    icon:'🔬', name:'PAI / PAI-A 성격평가',          shortName:'PAI 성격평가',               desc:'임상 표준 성격 전반 정밀 측정',            href:'pai.html' },
-  { key:'cst',    icon:'⭐', name:'CST 성격강점검사',               shortName:'CST 성격강점검사',           desc:'VIA 강점 모델 기반 고유 강점 발견',        href:'cst.html' },
-  { key:'mlst',   icon:'📚', name:'MLST-II 학습전략검사',          shortName:'MLST-II 학습전략검사',       desc:'동기·인지·행동·정서 4대 학습 전략 진단',   href:'mlst.html' },
-  { key:'kcmii',  icon:'🎓', name:'KCMII-2 대학전공선택검사',      shortName:'KCMII-2 전공선택검사',       desc:'활동·직업·전공교과 선호도 진로·전공 탐색', href:'kcmii.html' },
-  { key:'sts',    icon:'🦎', name:'STS 6요인 기질검사',             shortName:'STS 기질검사',               desc:'영아~성인 동물 유형 직관적 기질 이해',     href:'sts.html' },
-  { key:'pat',    icon:'🏠', name:'PAT-2 부모양육태도검사',         shortName:'PAT-2 부모양육태도검사',     desc:'부모 양육 방식 과학적 진단',               href:'pat.html' },
-  { key:'neo',    icon:'🔭', name:'NEO 네오 성격검사',              shortName:'NEO 네오 성격검사',          desc:'5요인 30하위요인 정밀 성격 분석',          href:'neo.html' },
-  { key:'mindfit',icon:'🧩', name:'MindFit 마인드핏 적응역량검사', shortName:'MindFit 마인드핏',           desc:'학교 적응도·심리자원 3개 영역 측정',       href:'mindfit.html' },
-  { key:'cat',    icon:'🏛️', name:'CAT-2 대학적응력검사 2판',      shortName:'CAT-2 대학적응력검사',       desc:'대학 적응력·중도탈락 의도 사전 측정',      href:'cat.html' },
-  { key:'ieej',   icon:'💼', name:'IEEJ 통합직무스트레스검사',      shortName:'IEEJ 통합직무스트레스검사',  desc:'감정노동·번아웃 4개 척도 다면 분석',       href:'ieej.html' },
+  { key:'sct',    name:'SCT 문장완성검사',              shortName:'SCT 문장완성검사',           href:'sct.html',   freeWithReview:true },
+  { key:'tci',    name:'TCI 기질 및 성격검사',          shortName:'TCI 기질 및 성격검사',       href:'tci.html',     best:true },
+  { key:'kocean', name:'K-OCEAN 5요인 성격검사',        shortName:'K-OCEAN 5요인 성격검사',     href:'kocean.html' },
+  { key:'golden', name:'GOLDEN 골든성격유형검사',        shortName:'GOLDEN 골든성격유형검사',    href:'golden.html',  best:true },
+  { key:'rs',     name:'RS 회복탄력성검사',              shortName:'RS 회복탄력성검사',          href:'rs.html' },
+  { key:'kiri',   name:'KiRi 통합적 대인관계검사',      shortName:'KiRi 대인관계검사',          href:'kiri.html' },
+  { key:'pai',    name:'PAI / PAI-A 성격평가',          shortName:'PAI 성격평가',               href:'pai.html' },
+  { key:'cst',    name:'CST 성격강점검사',               shortName:'CST 성격강점검사',           href:'cst.html' },
+  { key:'mlst',   name:'MLST-II 학습전략검사',          shortName:'MLST-II 학습전략검사',       href:'mlst.html' },
+  { key:'kcmii',  name:'KCMII-2 대학전공선택검사',      shortName:'KCMII-2 전공선택검사',       href:'kcmii.html' },
+  { key:'sts',    name:'STS 6요인 기질검사',             shortName:'STS 기질검사',               href:'sts.html' },
+  { key:'pat',    name:'PAT-2 부모양육태도검사',         shortName:'PAT-2 부모양육태도검사',     href:'pat.html' },
+  { key:'neo',    name:'NEO 네오 성격검사',              shortName:'NEO 네오 성격검사',          href:'neo.html' },
+  { key:'mindfit',name:'MindFit 마인드핏 적응역량검사', shortName:'MindFit 마인드핏',           href:'mindfit.html' },
+  { key:'cat',    name:'CAT-2 대학적응력검사 2판',      shortName:'CAT-2 대학적응력검사',       href:'cat.html' },
+  { key:'ieej',   name:'IEEJ 통합직무스트레스검사',      shortName:'IEEJ 통합직무스트레스검사',  href:'ieej.html' },
 ];
 
 const SCT_PRICE = 5000;
@@ -566,7 +304,7 @@ _allKeys.forEach(key => {
 });
 
 // ── Utility ───────────────────────────────────────────────────────────
-function fmtWon(n) { return '₩' + n.toLocaleString('ko-KR'); }
+function fmtWon(n) { return n.toLocaleString('ko-KR') + '원'; }
 
 function charmPrice(n) {
   return Math.floor(n / 1000) * 1000; // 천원 미만 절삭
@@ -741,11 +479,10 @@ function renderPackageTab() {
       </div>`;
       const card = `<div class="pkg-select-card${isActive ? ' active' : ''}" onclick="addPkg('${key}')">
         <div class="pkg-select-check">${isActive ? '✓' : ''}</div>
-        <div class="pkg-select-card-icon">${pkg.icon}</div>
         <div class="pkg-select-card-info">
           <div class="pkg-select-card-name">${pkg.title}</div>
-          <div class="pkg-select-card-tests">${pkg.tags.join(' · ')}</div>
-          ${hasSct ? `<div style="margin-top:4px;"><span class="review-free-badge" style="font-size:.63rem;padding:2px 8px;">🎁 SCT 무료 포함</span></div>` : ''}
+          <div class="pkg-select-card-tests">${pkg.tags.join(', ')}</div>
+          
         </div>
         <div class="pkg-select-card-price">
           ${pct > 0 ? `<div class="pkg-orig-price">${fmtWon(total)}</div>` : ''}
@@ -847,15 +584,15 @@ function renderCombinedSummary() {
       const pkg      = PKG_INFO[pkgKey];
       const qtyLabel = qty > 1 ? ` × ${qty}` : '';
       if (!firstSection) summaryHtml += '<hr class="pkg-section-divider">';
-      summaryHtml += `<div class="pkg-summary-name"><span>${pkg.icon} ${pkg.title}${qtyLabel}</span><button type="button" class="rm-x" aria-label="패키지 빼기" onclick="removeItem('pkg','${pkgKey}')">×</button></div>`;
+      summaryHtml += `<div class="pkg-summary-name"><span>${pkg.title}${qtyLabel}</span><button type="button" class="rm-x" aria-label="패키지 빼기" onclick="removeItem('pkg','${pkgKey}')">×</button></div>`;
       summaryHtml += pkg.testKeys.map(k => {
         const isSct  = k === 'sct';
         const isFree = !isSct && prices[k]?.free;
         const t      = TESTS_CART.find(x => x.key === k);
-        const label  = t ? `${t.icon} ${t.shortName}` : k.toUpperCase();
+        const label  = t ? t.shortName : k.toUpperCase();
         return `<div class="summary-row${(isFree || isSct) ? ' free-row' : ''}">
           <span class="summary-row-name">${label}</span>
-          <span class="summary-row-price">${(isFree || isSct) ? '무료 🎁' : fmtWon(prices[k]?.price || 0)}</span>
+          <span class="summary-row-price">${(isFree || isSct) ? '무료' : fmtWon(prices[k]?.price || 0)}</span>
         </div>`;
       }).join('');
       firstSection = false;
@@ -870,10 +607,10 @@ function renderCombinedSummary() {
     summaryHtml += unitEntries.map(([k, cnt]) => {
       const t      = TESTS_CART.find(x => x.key === k);
       const isFree = prices[k]?.free;
-      const label  = `${t?.icon || ''} ${t?.shortName || k}${cnt > 1 ? ` × ${cnt}` : ''}`;
+      const label  = `${t?.shortName || k}${cnt > 1 ? ` × ${cnt}` : ''}`;
       return `<div class="summary-row${isFree ? ' free-row' : ''}">
         <span class="summary-row-name">${label}</span>
-        <span class="summary-row-price">${isFree ? '무료 🎁' : fmtWon((prices[k]?.price || 0) * cnt)}</span>
+        <span class="summary-row-price">${isFree ? '무료' : fmtWon((prices[k]?.price || 0) * cnt)}</span>
         <button type="button" class="rm-x" aria-label="검사 빼기" onclick="removeItem('unit','${k}')">×</button>
       </div>`;
     }).join('');
@@ -886,11 +623,11 @@ function renderCombinedSummary() {
     const pkgMentalQty = pkgQuantities['pkg_mental'] || 0;
     const mentalHasSct = pkgMentalQty > 0 && typeof PKG_INFO !== 'undefined' && PKG_INFO['pkg_mental']?.testKeys?.includes('sct');
     const doubleNote   = (mentalHasSct && sctFree)
-      ? `<br><span style="font-size:.72rem;color:var(--text-muted);">${PKG_INFO['pkg_mental']?.title || '마음회복'} 패키지 SCT 포함 + 리뷰 증정 → SCT 2부 발송</span>`
+      ? `<br><span style="font-size:.72rem;color:var(--text-muted);">${PKG_INFO['pkg_mental']?.title || '마음회복'}에 든 SCT와 리뷰 약속 SCT까지 2부를 보내드립니다</span>`
       : '';
     summaryHtml += `<div class="summary-row${sctFree ? ' free-row' : ''}">
-      <span class="summary-row-name">💬 SCT 문장완성검사${doubleNote}</span>
-      <span class="summary-row-price">${sctFree ? '무료 🎁' : fmtWon(SCT_PRICE)}</span>
+      <span class="summary-row-name">SCT 문장완성검사${doubleNote}</span>
+      <span class="summary-row-price">${sctFree ? '무료' : fmtWon(SCT_PRICE)}</span>
       <button type="button" class="rm-x" aria-label="검사 빼기" onclick="removeItem('unit','sct')">×</button>
     </div>`;
   }
@@ -939,7 +676,7 @@ function renderCombinedSummary() {
   document.getElementById('msgText').textContent = buildCombinedMessage();
   const btn = document.getElementById('btnCopy');
   btn.classList.remove('copied');
-  btn.textContent = '📋 문의 내용 복사하기';
+  btn.textContent = '문의 내용 복사하기';
   btnInquiry.classList.remove('disabled');
 }
 
@@ -989,10 +726,10 @@ async function copyMsg() {
   }
   const btn = document.getElementById('btnCopy');
   btn.classList.add('copied');
-  btn.textContent = '✅ 복사 완료!';
+  btn.textContent = '복사했어요';
   setTimeout(() => {
     btn.classList.remove('copied');
-    btn.textContent = '📋 문의 내용 복사하기';
+    btn.textContent = '문의 내용 복사하기';
   }, 2500);
 }
 
@@ -1003,11 +740,11 @@ function buildList() {
     const isSct  = t.key === 'sct';
     const isFree = !isSct && p?.free;
     const nameHtml = t.name
-      + (t.best ? '<span class="best-badge">BEST</span>' : '')
-      + (isSct ? '<span class="best-badge" style="background:var(--green);">🎁 증정</span>' : '');
+      + (t.best ? '<span class="best-badge">인기</span>' : '')
+      + (isSct ? '<span class="best-badge">리뷰 약속 시 무료</span>' : '');
     let priceHtml;
     if (isFree) {
-      priceHtml = `<span class="free-badge">무료 🎁</span>`;
+      priceHtml = `<span class="free-badge">무료</span>`;
     } else if (isSct) {
       priceHtml = `<span class="price-main">${fmtWon(SCT_PRICE)}</span>`;
     } else {
@@ -1020,15 +757,13 @@ function buildList() {
     </div>` : '';
     const rowHtml = `<div class="test-row${isFree ? ' free-test' : ''}${isSct ? ' sct-row' : ''}" id="row-${t.key}" data-key="${t.key}">
       <div class="test-row-check"></div>
-      <div class="test-row-icon">${t.icon}</div>
       <div class="test-row-info">
         <div class="test-row-name">${nameHtml}</div>
-        <div class="test-row-desc">${t.desc}</div>
       </div>
       <div class="test-row-price">
         ${priceHtml}
         ${qtyHtml}
-        <a class="detail-link" href="${t.href}" onclick="event.stopPropagation()">상세보기</a>
+        <a class="detail-link" href="${t.href}" onclick="event.stopPropagation()">설명</a>
       </div>
     </div>`;
     if (isSct) {
@@ -1036,14 +771,14 @@ function buildList() {
     <div class="sct-pledge-wrap" id="sct-pledge-wrap">
       <div class="review-pledge-inline">
         <div id="sct-pledge-unavail">
-          <div class="review-pledge-title" style="color:var(--text-muted);">🎁 다른 검사를 함께 담으면 무료 증정</div>
-          <div class="review-pledge-sub">다른 검사를 1개 이상 담은 후 리뷰 약속 시 SCT를 <strong>무료</strong>로 드립니다.</div>
+          <div class="review-pledge-title" style="color:var(--text-muted);">다른 검사를 함께 담으면 무료로 드려요</div>
+          <div class="review-pledge-sub">다른 검사를 1개 이상 담고 리뷰를 약속하시면 됩니다.</div>
         </div>
         <label id="sct-pledge-avail" style="display:none;">
           <input type="checkbox" id="reviewPledge" onchange="toggleReviewPledge(this)">
           <div>
-            <div class="review-pledge-title">🎁 리뷰 참여 시 SCT 무료 증정 (-₩5,000)</div>
-            <div class="review-pledge-sub">검사 결과 수령 후 크몽에 정성스러운 리뷰를 남겨 주시면 SCT 문장완성검사를 <strong>완전 무료</strong>로 드립니다. 체크하시면 최종 금액에서 바로 차감됩니다.</div>
+            <div class="review-pledge-title">리뷰를 약속하고 SCT 무료로 받기 (-5,000원)</div>
+            <div class="review-pledge-sub">결과지를 받으신 뒤 크몽에 리뷰를 남겨 주시면 됩니다. 체크하면 금액에서 바로 빠집니다.</div>
           </div>
         </label>
       </div>

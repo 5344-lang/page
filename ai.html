@@ -5,68 +5,62 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AI 해석 프롬프트 생성 — 똑심마인드</title>
-  <meta name="description" content="검사 결과지 수치를 입력하면 ChatGPT · Claude · Gemini에 바로 사용할 수 있는 통합 심리분석 프롬프트를 자동 생성합니다.">
+  <title>AI 해석 프롬프트 생성 | 똑심마인드</title>
+  <meta name="description" content="검사 결과지 점수를 입력하면 ChatGPT, Claude, Gemini에 붙여 넣을 수 있는 해석용 질문을 만들어 드립니다.">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=20261229b">
   <style>
     /* ── ai.html 전용 오버라이드 (style.css 변수 활용) ── */
 
     .ai-hero {
-      background: linear-gradient(135deg, var(--brown) 0%, var(--brown-dark) 100%);
-      color: #fff; padding: 56px 24px 48px; text-align: center;
+      padding: 40px 0 0;
     }
     .ai-hero .badge {
       display: inline-block; background: rgba(255,255,255,.18);
-      border: 1px solid rgba(255,255,255,.3); border-radius: 20px;
-      padding: 4px 16px; font-size: .8rem; margin-bottom: 18px; letter-spacing: .04em;
+      border: 1px solid rgba(255,255,255,.3); border-radius: var(--radius);
+      padding: 4px 16px; font-size: .8rem; margin-bottom: 18px; 
     }
-    .ai-hero h1 { font-size: clamp(1.5rem, 4vw, 2.2rem); margin: 0 0 12px; color: #fff; }
-    .ai-hero p  { opacity: .85; font-size: .97rem; margin: 0; line-height: 1.75; color: rgba(255,255,255,.85); }
+    .ai-hero h1 { margin: 0 0 10px; }
+    .ai-hero p  { max-width: 42em; }
 
     /* ── Wrapper ── */
-    .gen-wrap { width: 90%; max-width: 1100px; margin: 0 auto; padding: 40px 0 80px; }
+    .gen-wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding: 28px 24px 72px; }
 
     /* ── Mode Selector ── */
     .mode-selector { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 28px; }
     .mode-card {
-      border: 2px solid var(--beige-dark); border-radius: var(--radius);
-      padding: 20px 16px; cursor: pointer; transition: var(--transition);
-      background: var(--white); text-align: center; position: relative;
+      border: 1px solid var(--brown-light); border-radius: var(--radius);
+      padding: 18px 20px; cursor: pointer; transition: var(--transition);
+      background: var(--white); text-align: left; position: relative;
     }
     .mode-card:hover { border-color: var(--brown-light); }
-    .mode-card.active { border-color: var(--brown); background: var(--beige); }
+    .mode-card.active { border-color: var(--text); box-shadow: inset 0 0 0 1px var(--text); }
     .mode-card .mode-icon { font-size: 2.2rem; margin-bottom: 8px; }
     .mode-card .mode-title { font-weight: 700; font-size: .95rem; color: var(--brown-dark); margin-bottom: 4px; }
-    .mode-card .mode-sub { font-size: .78rem; color: var(--text-muted); line-height: 1.5; }
+    .mode-card .mode-sub { font-size: .88rem; color: var(--text-muted); line-height: 1.5; }
     .mode-badge {
-      position: absolute; top: -10px; left: 50%; transform: translateX(-50%);
-      background: var(--brown); color: #fff; font-size: .68rem; font-weight: 700;
-      padding: 2px 12px; border-radius: 10px; white-space: nowrap;
+      position: absolute; top: 18px; right: 20px; color: var(--green); font-size: .88rem; font-weight: 700;
     }
 
     /* ── Notice Boxes ── */
     .notice-box { border-radius: var(--radius-sm); padding: 13px 16px; font-size: .85rem; line-height: 1.65; margin-bottom: 14px; }
-    .notice-accuracy { background: #fffbeb; border: 1px solid #fcd34d; }
-    .notice-accuracy strong { color: #92400e; }
-    .notice-privacy  { background: #fef2f2; border: 1px solid #fecaca; }
-    .notice-privacy strong { color: #991b1b; }
-    .notice-ok       { background: #f0fdf4; border: 1px solid #bbf7d0; }
-    .notice-ok strong { color: #166534; }
-    .notice-crisis { background: #eff6ff; border: 1px solid #bfdbfe; }
-    .notice-crisis strong { color: #1e40af; }
-    .notice-tool   { background: var(--beige); border: 1px solid var(--brown-light); }
-    .notice-tool strong { color: var(--brown-dark); }
+    .notice-accuracy { background: var(--beige); border: 0; }
+    .notice-accuracy strong { color: var(--text); }
+    .notice-privacy  { background: var(--beige); border: 0; }
+    .notice-privacy strong { color: var(--text); }
+    .notice-ok       { background: var(--beige); border: 0; }
+    .notice-ok strong { color: var(--text); }
+    .notice-crisis { background: var(--beige); border: 0; }
+    .notice-crisis strong { color: var(--text); }
+    .notice-tool   { background: var(--beige); border: 0; }
+    .notice-tool strong { color: var(--text); }
 
     /* ── Section Cards ── */
     .ac {
       background: var(--white); border-radius: var(--radius);
-      margin-bottom: 14px; overflow: hidden; box-shadow: var(--shadow); position: relative;
+      margin-bottom: 14px; overflow: hidden; border: 1px solid var(--beige-dark); position: relative;
     }
-    .ac::before {
-      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
-      background: linear-gradient(90deg, var(--brown), var(--green));
-    }
+    
     .ac-hd {
       display: flex; align-items: center; justify-content: space-between;
       padding: 15px 18px 13px; gap: 10px;
@@ -75,17 +69,17 @@
       display: flex; align-items: center; gap: 8px;
       font-weight: 700; font-size: .93rem; color: var(--brown-dark); flex: 1;
     }
-    .ac-sub { font-size: .76rem; font-weight: 400; color: var(--text-muted); }
+    .ac-sub { font-size: .88rem; font-weight: 400; color: var(--text-muted); }
 
     /* ── Toggle Buttons ── */
     .toggle-group { display: flex; gap: 5px; flex-shrink: 0; }
     .toggle-btn {
-      padding: 5px 13px; border-radius: 20px; border: 1.5px solid var(--beige-dark);
-      background: var(--white); font-size: .78rem; cursor: pointer; font-weight: 600;
+      padding: 5px 13px; border-radius: var(--radius); border: 1.5px solid var(--beige-dark);
+      background: var(--white); font-size: .88rem; cursor: pointer; font-weight: 600;
       transition: var(--transition); white-space: nowrap; color: var(--text-muted);
     }
     .toggle-btn.active-yes { background: var(--brown); border-color: var(--brown); color: #fff; }
-    .toggle-btn.active-no  { background: var(--beige-dark); border-color: #d4c5b5; color: var(--text-muted); }
+    .toggle-btn.active-no  { background: var(--beige-dark); border-color: var(--brown-light); color: var(--text-muted); }
 
     /* ── Card Body ── */
     .ac-body { padding: 0 18px 18px; border-top: 1px solid var(--beige-dark); }
@@ -101,8 +95,8 @@
     .field-row.single { grid-template-columns: 1fr; }
     .field-group { display: flex; flex-direction: column; gap: 3px; }
     .field-group label {
-      font-size: .72rem; font-weight: 700; color: var(--text-muted);
-      letter-spacing: .04em; text-transform: uppercase;
+      font-size: .88rem; font-weight: 700; color: var(--text-muted);
+       
     }
     .field-group input,
     .field-group select,
@@ -115,39 +109,39 @@
     .field-group select:focus,
     .field-group textarea:focus { border-color: var(--brown); }
     .field-group textarea { resize: vertical; min-height: 75px; }
-    .field-hint { font-size: .72rem; color: var(--text-muted); }
+    .field-hint { font-size: .88rem; color: var(--text-muted); }
 
     .sub-label {
-      font-size: .73rem; font-weight: 700; color: var(--brown); margin: 14px 0 2px;
-      letter-spacing: .05em; text-transform: uppercase;
+      font-size: .88rem; font-weight: 700; color: var(--brown); margin: 14px 0 2px;
+       
     }
     .sub-label.green { color: var(--green); }
     .divider { border: none; border-top: 1px dashed var(--beige-dark); margin: 14px 0; }
 
     /* ── Basic Info Card ── */
     .basic-card {
-      background: var(--beige); border: 1px solid var(--brown-light);
+      background: var(--beige); border: 0;
       border-radius: var(--radius); padding: 20px; margin-bottom: 14px;
     }
     .basic-card h3 { margin: 0 0 14px; font-size: .93rem; color: var(--brown-dark); }
 
     /* ── Concern Card ── */
     .concern-card {
-      background: #fff7f0; border: 1px solid #fed7aa;
+      background: var(--beige); border: 0;
       border-radius: var(--radius); padding: 20px; margin-bottom: 14px;
     }
-    .concern-card h3 { margin: 0 0 4px; font-size: .93rem; color: #9a3412; }
-    .concern-card > p { font-size: .8rem; color: #c2410c; margin: 0 0 14px; }
+    .concern-card h3 { margin: 0 0 4px; font-size: .93rem; color: var(--text); }
+    .concern-card > p { font-size: .8rem; color: var(--text); margin: 0 0 14px; }
     .concern-field { display: flex; flex-direction: column; gap: 3px; margin-bottom: 10px; }
     .concern-field:last-child { margin-bottom: 0; }
-    .concern-field label { font-size: .78rem; font-weight: 700; color: #9a3412; }
+    .concern-field label { font-size: .88rem; font-weight: 700; color: var(--text); }
     .concern-field textarea {
-      width: 100%; padding: 9px 12px; border: 1.5px solid #fdba74;
+      width: 100%; padding: 9px 12px; border: 1.5px solid var(--brown-light);
       border-radius: var(--radius-sm); font-size: .88rem; font-family: inherit;
       resize: vertical; min-height: 68px; outline: none; background: #fff;
       transition: border-color .14s;
     }
-    .concern-field textarea:focus { border-color: #f97316; }
+    .concern-field textarea:focus { border-color: var(--text); }
 
     /* ── PDF Mode ── */
     .pdf-steps { counter-reset: step; list-style: none; padding: 0; margin: 0 0 18px; }
@@ -160,14 +154,14 @@
       content: counter(step); width: 26px; height: 26px; min-width: 26px;
       background: var(--brown); color: #fff; border-radius: 50%;
       display: flex; align-items: center; justify-content: center;
-      font-size: .75rem; font-weight: 700; margin-top: 1px;
+      font-size: .88rem; font-weight: 700; margin-top: 1px;
     }
     .pdf-steps li strong { display: block; margin-bottom: 3px; color: var(--brown-dark); }
     .pdf-steps li .sub { color: var(--text-muted); font-size: .8rem; }
     .ai-links { display: flex; gap: 8px; flex-wrap: wrap; margin: 6px 0; }
     .ai-link-btn {
-      display: inline-block; padding: 6px 16px; border-radius: 50px;
-      background: var(--brown); color: #fff; font-size: .78rem; font-weight: 700;
+      display: inline-block; padding: 6px 16px; border-radius: var(--radius);
+      background: var(--brown); color: #fff; font-size: .88rem; font-weight: 700;
       text-decoration: none; transition: opacity .15s;
     }
     .ai-link-btn:hover { opacity: .85; }
@@ -175,11 +169,10 @@
     /* ── Generate Button ── */
     .gen-btn {
       display: block; width: 100%; padding: 16px;
-      background: linear-gradient(135deg, var(--brown) 0%, var(--brown-dark) 100%);
+      background: var(--green);
       color: #fff; font-size: 1rem; font-weight: 700;
-      border: none; border-radius: 50px; cursor: pointer; margin-top: 20px;
-      transition: opacity .15s; letter-spacing: .02em;
-      box-shadow: 0 4px 16px rgba(107,76,53,.35); font-family: inherit;
+      border: none; border-radius: var(--radius); cursor: pointer; margin-top: 20px;
+      transition: opacity .15s;   font-family: inherit;
     }
     .gen-btn:hover { opacity: .9; }
 
@@ -190,11 +183,11 @@
     .output-hd h3 { margin: 0; font-size: .98rem; color: var(--brown-dark); }
     .copy-btn {
       padding: 7px 18px; background: var(--green); color: #fff;
-      border: none; border-radius: 50px; font-size: .82rem; font-weight: 700; cursor: pointer;
+      border: none; border-radius: var(--radius); font-size: .82rem; font-weight: 700; cursor: pointer;
     }
     .copy-btn:hover { opacity: .88; }
     .output-box {
-      background: var(--brown-dark); color: #f5e6d3; padding: 18px; border-radius: var(--radius-sm);
+      background: var(--brown-dark); color: #fff; padding: 18px; border-radius: var(--radius-sm);
       font-size: .8rem; line-height: 1.85; white-space: pre-wrap; word-break: break-word;
       max-height: 460px; overflow-y: auto; font-family: monospace;
     }
@@ -208,12 +201,12 @@
 
     /* ── Subscore Toggle ── */
     .subscore-toggle-btn {
-      padding: 6px 14px; border-radius: 20px;
-      border: 1.5px solid var(--green-light); background: #f0fdf4;
-      color: var(--green); font-size: .78rem; font-weight: 700;
+      padding: 6px 14px; border-radius: var(--radius);
+      border: 1.5px solid var(--green-light); background: var(--white);
+      color: var(--green); font-size: .88rem; font-weight: 700;
       cursor: pointer; transition: var(--transition);
     }
-    .subscore-toggle-btn:hover, .subscore-toggle-btn.open { background: #E0EFE5; }
+    .subscore-toggle-btn:hover, .subscore-toggle-btn.open { background: var(--white); }
 
     @media (max-width: 480px) {
       .mode-selector { grid-template-columns: 1fr; }
@@ -227,12 +220,12 @@
   <div class="gnb-inner">
     <a href="index.html" class="gnb-logo"><img src="assets/logo.png" alt="" class="bear-mini"> 똑심마인드</a>
     <div class="gnb-menu">
-      <a href="index.html">맞춤 검사 찾기</a>
+      <a href="index.html?quiz=1">맞춤 추천</a>
       <a href="pages/packages.html">패키지</a>
       <a href="pages/tests.html">전체 검사</a>
       <a href="ai.html" style="color:var(--brown);font-weight:700;">AI 분석</a>
       <a href="pages/cart.html">장바구니</a>
-      <a href="https://5344-lang.github.io/kids/" class="gnb-kids">키즈 ↗</a>
+      <a href="https://5344-lang.github.io/kids/" class="gnb-kids">키즈</a>
       <a data-store="store" href="https://kmong.com/gig/766983" target="_blank" rel="noopener noreferrer" class="gnb-store-btn">문의하기</a>
     </div>
     <button type="button" class="gnb-mobile-cta" data-quiz-open>맞춤 추천</button>
@@ -243,48 +236,44 @@
 </nav>
 
 <div class="mobile-menu" id="mobileMenu">
-  <a href="index.html">맞춤 검사 찾기</a>
   <a href="pages/packages.html">패키지</a>
   <a href="pages/tests.html">전체 검사</a>
   <a href="ai.html">AI 심리분석</a>
   <a href="pages/cart.html">장바구니</a>
-  <a href="https://5344-lang.github.io/kids/" class="gnb-kids">키즈 ↗</a>
+  <a href="https://5344-lang.github.io/kids/" class="gnb-kids">키즈</a>
   <a data-store="store" href="https://kmong.com/gig/766983" target="_blank" rel="noopener noreferrer">문의하기</a>
 </div>
 
 <!-- ══ HERO ══ -->
 <section class="ai-hero">
-  <div style="width:90%; max-width:1100px; margin:0 auto;">
-    <div class="badge">AI 해석 프롬프트 도구</div>
-    <h1>AI 심층 분석 프롬프트 생성</h1>
-    <p>결과지 수치를 입력하거나 PDF를 활용하면<br>ChatGPT · Claude · Gemini에 바로 사용할 수 있는 맞춤 프롬프트를 생성합니다.</p>
+  <div class="container">
+    <h1>AI 해석 프롬프트 만들기</h1>
+    <p>결과지 점수를 입력하면 ChatGPT, Claude, Gemini에 붙여 넣을 수 있는 해석용 질문을 만들어 드립니다.</p>
   </div>
 </section>
 
 <div class="gen-wrap">
 <div class="notice-box notice-tool">
-  <strong>ℹ️ 이 도구는 참고용입니다</strong><br>
+  <strong>이 도구는 참고용입니다</strong><br>
   고객님이 스스로 활용하는 AI 자기이해 도구이며, 똑심마인드 전문가의 해석이나 진단이 아닙니다.
   AI는 틀릴 수 있으니 결과는 가설로 읽어주세요.
 </div>
 <div class="notice-box notice-crisis">
-  <strong>💙 많이 힘드시다면</strong><br>
+  <strong>많이 힘드시다면</strong><br>
   죽고 싶다는 생각이 들거나 혼자 견디기 어려운 상태라면, 분석보다 먼저 도움을 받아주세요.
-  자살예방 상담전화 <strong style="display:inline">109</strong> (24시간) ·
+  자살예방 상담전화 <strong style="display:inline">109</strong> (24시간),
   정신건강 상담전화 <strong style="display:inline">1577-0199</strong>
 </div>
   <!-- Mode Selector -->
   <div class="mode-selector">
     <div class="mode-card active" id="mode-input" onclick="setMode('input')">
       <div class="mode-badge">추천</div>
-      <div class="mode-icon">📝</div>
       <div class="mode-title">수치 직접 입력</div>
       <div class="mode-sub">결과지 숫자를 직접 입력<br>개인정보 노출 없음</div>
     </div>
     <div class="mode-card" id="mode-pdf" onclick="setMode('pdf')">
-      <div class="mode-icon">📄</div>
       <div class="mode-title">PDF 결과지 활용</div>
-      <div class="mode-sub">결과지 파일을 AI에 직접 업로드<br>더 정밀한 해석 가능</div>
+      <div class="mode-sub">결과지 파일을 AI에 직접 업로드<br>결과지 내용을 모두 반영</div>
     </div>
   </div>
 
@@ -292,12 +281,12 @@
   <div id="section-input">
 
     <div class="notice-box notice-accuracy">
-      <strong>⚠️ 정확도 안내</strong><br>
+      <strong>정확도 안내</strong><br>
       수치 직접 입력 방식은 PDF 업로드보다 해석 정밀도가 낮을 수 있습니다.
       핵심 점수만 입력해도 충분하지만, 더 깊은 해석을 원하신다면 PDF 활용을 권장합니다.
     </div>
     <div class="notice-box notice-ok">
-      <strong>🔒 개인정보 안전</strong><br>
+      <strong>개인정보 안전</strong><br>
       이름 없이 수치만 입력해도 됩니다. 가명이나 이니셜을 권장합니다.
     </div>
 
@@ -324,7 +313,7 @@
       </div>
       <div class="field-row single" style="margin-top:8px;">
         <div class="field-group">
-          <label>MBTI 유형 · 자기 이해 (선택)</label>
+          <label>MBTI 유형, 자기 이해 (선택)</label>
           <textarea id="mbti-desc" placeholder="예: INFP입니다. 공감 능력이 높고 감정에 민감한 편인데, 갈등 상황에서 회피하는 경향이 있어서 그 부분이 잘 맞는다고 느낍니다. MBTI를 모르시면 비워두세요." style="min-height:60px;"></textarea>
         </div>
       </div>
@@ -333,7 +322,7 @@
     <!-- 현재 고민 -->
     <div class="concern-card">
       <h3>현재 고민 상황</h3>
-      <p>해당하는 항목만 입력해도 됩니다. 많이 적을수록 분석이 정밀해집니다.</p>
+      <p>해당하는 항목만 입력해도 됩니다. 많이 적을수록 해석이 자세해집니다.</p>
       <div class="concern-field">
         <label>요즘 힘든 점</label>
         <textarea id="concern-1" placeholder="최근에 힘들거나 스트레스받는 상황을 자유롭게 적어주세요."></textarea>
@@ -360,7 +349,7 @@
     <div class="ac">
       <div class="ac-hd">
         <div class="ac-title">
-          🧬 TCI 기질 및 성격검사
+           TCI 기질 및 성격검사
           <span class="ac-sub">백분위 입력</span>
         </div>
         <div class="toggle-group">
@@ -443,7 +432,7 @@
     <!-- MMPI-2 -->
     <div class="ac">
       <div class="ac-hd">
-        <div class="ac-title">🧠 MMPI-2 <span class="ac-sub">T점수 입력</span></div>
+        <div class="ac-title">MMPI-2 <span class="ac-sub">T점수 입력</span></div>
         <div class="toggle-group">
           <button class="toggle-btn" id="mmpi-yes" onclick="setToggle(event,'mmpi',true)">실시함</button>
           <button class="toggle-btn active-no" id="mmpi-no" onclick="setToggle(event,'mmpi',false)">해당 없음</button>
@@ -476,7 +465,7 @@
     <!-- MBTI / GOLDEN -->
     <div class="ac">
       <div class="ac-hd">
-        <div class="ac-title">🎭 MBTI / GOLDEN 성격유형검사</div>
+        <div class="ac-title">MBTI / GOLDEN 성격유형검사</div>
         <div class="toggle-group">
           <button class="toggle-btn" id="mbti-yes" onclick="setToggle(event,'mbti',true)">실시함</button>
           <button class="toggle-btn active-no" id="mbti-no" onclick="setToggle(event,'mbti',false)">해당 없음</button>
@@ -505,7 +494,7 @@
     <!-- SCT -->
     <div class="ac">
       <div class="ac-hd">
-        <div class="ac-title">✍️ SCT 문장완성검사 <span class="ac-sub">기억나는 것만</span></div>
+        <div class="ac-title">SCT 문장완성검사 <span class="ac-sub">기억나는 것만</span></div>
         <div class="toggle-group">
           <button class="toggle-btn" id="sct-yes" onclick="setToggle(event,'sct',true)">실시함</button>
           <button class="toggle-btn active-no" id="sct-no" onclick="setToggle(event,'sct',false)">해당 없음</button>
@@ -534,7 +523,7 @@
     <!-- K-IIP -->
     <div class="ac">
       <div class="ac-hd">
-        <div class="ac-title">🔄 K-IIP 대인관계 문제검사 <span class="ac-sub">T점수 입력</span></div>
+        <div class="ac-title">K-IIP 대인관계 문제검사 <span class="ac-sub">T점수 입력</span></div>
         <div class="toggle-group">
           <button class="toggle-btn" id="kiip-yes" onclick="setToggle(event,'kiip',true)">실시함</button>
           <button class="toggle-btn active-no" id="kiip-no" onclick="setToggle(event,'kiip',false)">해당 없음</button>
@@ -558,7 +547,7 @@
     <!-- 기타 -->
     <div class="ac">
       <div class="ac-hd">
-        <div class="ac-title">📌 기타 검사 결과 <span class="ac-sub">NEO, Holland, PAI 등</span></div>
+        <div class="ac-title">기타 검사 결과 <span class="ac-sub">NEO, Holland, PAI 등</span></div>
         <div class="toggle-group">
           <button class="toggle-btn" id="etc-yes" onclick="setToggle(event,'etc',true)">실시함</button>
           <button class="toggle-btn active-no" id="etc-no" onclick="setToggle(event,'etc',false)">해당 없음</button>
@@ -582,12 +571,12 @@
         <button class="copy-btn" onclick="copyPrompt()">복사하기</button>
       </div>
       <div class="output-box" id="output-box"></div>
-      <div class="copy-notice" id="copy-notice">✅ 클립보드에 복사되었습니다!</div>
+      <div class="copy-notice" id="copy-notice">클립보드에 복사했어요.</div>
       <div class="step-guide">
-        <strong>이제 이렇게 하세요 👇</strong>
+        <strong>이제 이렇게 하세요 </strong>
         1. ChatGPT(chat.openai.com) / Claude(claude.ai) / Gemini(gemini.google.com) 접속<br>
         2. 위 프롬프트 전체를 복사해서 채팅창에 붙여넣기 (Ctrl+V)<br>
-        3. 전송 → AI가 분석을 시작합니다
+        3. 전송 AI가 분석을 시작합니다
       </div>
     </div>
 
@@ -597,27 +586,27 @@
   <div id="section-pdf" style="display:none;">
 
     <div class="notice-box notice-privacy">
-      <strong>⚠️ 개인정보 학습 주의</strong><br>
+      <strong>개인정보 학습 주의</strong><br>
       PDF 결과지를 AI에 직접 업로드하면 이름·생년월일 등 개인정보가 AI 서비스에 전송됩니다.
       이름 부분을 가리거나 수치 직접 입력 방식을 이용하시기 바랍니다.
     </div>
-    <div class="notice-box notice-ok" style="background:#f0f9ff; border-color:#bae6fd;">
-      <strong style="color:#075985;">✅ PDF 활용의 장점</strong><br>
+    <div class="notice-box notice-ok">
+      <strong>PDF 활용의 장점</strong><br>
       하위척도, 그래프 패턴, 서술 해석 등 결과지의 모든 정보를 AI가 읽어
-      수치 입력 방식보다 훨씬 정밀한 분석을 제공합니다.
+      수치 입력 방식보다 자세히 해석합니다.
     </div>
 
     <div style="padding: 4px 0;">
-      <p style="font-weight:700; font-size:.95rem; margin: 0 0 16px; color:var(--brown-dark);">📄 PDF 활용 방법</p>
+      <p style="font-weight:700; font-size:.95rem; margin: 0 0 16px; color:var(--brown-dark);">PDF 활용 방법</p>
       <ol class="pdf-steps">
         <li>
           <div>
             <strong>아래 AI 중 하나에 접속합니다</strong>
             <span class="sub">세 서비스 모두 무료 계정으로 PDF 업로드가 가능합니다.</span>
             <div class="ai-links" style="margin-top:6px;">
-              <a href="https://claude.ai" target="_blank" rel="noopener noreferrer" class="ai-link-btn">Claude 열기 →</a>
-              <a href="https://chat.openai.com" target="_blank" rel="noopener noreferrer" class="ai-link-btn">ChatGPT 열기 →</a>
-              <a href="https://gemini.google.com" target="_blank" rel="noopener noreferrer" class="ai-link-btn">Gemini 열기 →</a>
+              <a href="https://claude.ai" target="_blank" rel="noopener noreferrer" class="ai-link-btn">Claude 열기</a>
+              <a href="https://chat.openai.com" target="_blank" rel="noopener noreferrer" class="ai-link-btn">ChatGPT 열기</a>
+              <a href="https://gemini.google.com" target="_blank" rel="noopener noreferrer" class="ai-link-btn">Gemini 열기</a>
             </div>
           </div>
         </li>
@@ -630,7 +619,7 @@
         <li>
           <div>
             <strong>PDF 결과지 파일을 채팅창에 첨부합니다</strong>
-            <span class="sub">채팅창 하단의 📎 아이콘으로 파일 첨부 · 여러 개도 가능합니다.</span>
+            <span class="sub">채팅창 아래의 첨부 버튼으로 올립니다. 여러 개도 가능합니다.</span>
           </div>
         </li>
         <li>
@@ -641,7 +630,7 @@
         </li>
       </ol>
 
-      <p style="font-weight:700; font-size:.9rem; margin: 20px 0 4px; color:var(--brown-dark);">📝 현재 고민 상황 (선택)</p>
+      <p style="font-weight:700; font-size:.9rem; margin: 20px 0 4px; color:var(--brown-dark);">현재 고민 상황 (선택)</p>
       <div class="concern-card" style="margin-bottom:16px;">
         <h3 style="display:none;"></h3>
         <p>해당하는 항목만 입력해도 됩니다. 아래 내용이 프롬프트에 자동 반영됩니다.</p>
@@ -667,13 +656,13 @@
         </div>
       </div>
 
-      <p style="font-weight:700; font-size:.9rem; margin: 20px 0 10px; color:var(--brown-dark);">📋 분석 지시 프롬프트 (복사해서 사용)</p>
+      <p style="font-weight:700; font-size:.9rem; margin: 20px 0 10px; color:var(--brown-dark);">분석 지시 프롬프트 (복사해서 사용)</p>
       <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
         <span style="font-size:.8rem; color:var(--text-muted);">아래 전체를 복사해서 AI에 붙여넣으세요</span>
         <button class="copy-btn" onclick="copyPdfPrompt()">복사하기</button>
       </div>
       <div class="output-box" id="pdf-prompt-box"></div>
-      <div class="copy-notice" id="pdf-copy-notice">✅ 클립보드에 복사되었습니다!</div>
+      <div class="copy-notice" id="pdf-copy-notice">클립보드에 복사했어요.</div>
     </div>
   </div><!-- /section-pdf -->
 
@@ -681,51 +670,16 @@
 
 <!-- ══ FOOTER ══ -->
 <footer class="footer">
-  <div class="container">
-    <div class="footer-inner">
-      <div class="footer-brand">
-        <span class="brand-name"><img src="assets/logo.png" alt="" class="bear-mini"> 똑심마인드</span>
-        <p>과학과 공감으로 마음을 읽는 심리검사 전문 연구소입니다.<br>
-        11종의 검증된 심리검사로 기질·성격·강점·진로·관계를 탐색하세요.</p>
-      </div>
-      <div class="footer-links">
-        <h4>검사 목록</h4>
-        <a href="pages/tci.html">TCI 기질 및 성격검사</a>
-        <a href="pages/kocean.html">K-OCEAN 5요인 성격</a>
-        <a href="pages/golden.html">GOLDEN 성격유형</a>
-        <a href="pages/rs.html">RS 회복탄력성</a>
-        <a href="pages/kiri.html">KiRi 대인관계</a>
-        <a href="pages/pai.html">PAI 성격평가</a>
-        <a href="pages/sct.html">SCT 문장완성</a>
-      </div>
-      <div class="footer-links">
-        <h4>바로가기</h4>
-        <a href="ai.html">AI 해석 프롬프트</a>
-        <a href="https://open.kakao.com/o/sPbZfmsi" target="_blank" rel="noopener noreferrer">카카오 문의하기</a>
-        <a href="pages/packages.html">패키지</a>
-        <a href="index.html#benefits">왜 똑심인가요?</a>
-      </div>
-      <div class="footer-social">
-        <h4>SNS 채널</h4>
-        <a href="https://www.instagram.com/talk_sim_mind/" rel="noopener noreferrer" target="_blank">
-          <span class="sns-icon sns-insta">📸</span> 인스타그램
-        </a>
-        <a href="https://www.youtube.com/@talk_sim_mind" rel="noopener noreferrer" target="_blank">
-          <span class="sns-icon sns-youtube">▶</span> 유튜브
-        </a>
-        <a href="https://talksimmind.tistory.com/" target="_blank" rel="noopener noreferrer">
-          <span class="sns-icon sns-blog">T</span> 티스토리 블로그
-        </a>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <p>© 2026 똑심마인드. All rights reserved. |
-        <a href="https://open.kakao.com/o/sPbZfmsi" target="_blank" rel="noopener noreferrer" style="color:rgba(255,255,255,.8);text-decoration:none;">카카오 문의하기</a>
-      </p>
-    </div>
+  <div class="container footer-row">
+    <p>© 2026 똑심마인드</p>
+    <nav>
+      <a href="https://www.instagram.com/talk_sim_mind/" rel="noopener noreferrer" target="_blank">인스타그램</a>
+      <a href="https://www.youtube.com/@talk_sim_mind" rel="noopener noreferrer" target="_blank">유튜브</a>
+      <a href="https://talksimmind.tistory.com/" target="_blank" rel="noopener noreferrer">블로그</a>
+      <a href="https://open.kakao.com/o/sPbZfmsi" target="_blank" rel="noopener noreferrer">카카오 문의하기</a>
+    </nav>
   </div>
 </footer>
-
 <script>
   // ── Mode ──
   function setMode(mode) {
@@ -923,7 +877,7 @@
     });
   }
 </script>
-<script src="js/links.js"></script>
-<script src="js/main.js"></script>
+<script src="js/links.js?v=20261229b"></script>
+<script src="js/main.js?v=20261229b"></script>
 </body>
 </html>
