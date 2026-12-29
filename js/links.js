@@ -62,3 +62,26 @@ const TEST_PRICES = {
   cat    : { price:  12000, active: true },
   ieej   : { price:  15000, active: true },
 };
+
+/* ============================================================
+   크몽 세트 가격 — 담은 구성이 아래와 똑같으면 이 금액으로 표시합니다.
+   (목록에 없는 구성은 할인율로 자동 계산)
+   크몽 가격을 바꾸면 여기도 같이 고쳐 주세요. 2026-12-29 크몽 기준
+   ============================================================ */
+const KMONG_SET_PRICES = [
+  { tests: ['ieej', 'rs'],                              price: 26000 },
+  { tests: ['ieej', 'rs', 'sct'],                       price: 34000 },
+  { tests: ['golden', 'golden'],                        price: 47000 },
+  { tests: ['tci', 'tci', 'kiri', 'kiri', 'sct'],       price: 68000 },
+  { tests: ['sts', 'pat'],                              price: 24000 },
+  { tests: ['tci', 'rs', 'pat'],                        price: 47000 },
+  { tests: ['tci', 'golden', 'sct'],                    price: 48000 },
+  { tests: ['tci', 'kcmii', 'cst', 'rs', 'sct'],        price: 58000 },
+];
+
+// 구성이 크몽 세트와 같으면 금액, 아니면 null
+function kmongSetPrice(testKeys) {
+  const id  = keys => [...keys].sort().join('+');
+  const hit = KMONG_SET_PRICES.find(s => id(s.tests) === id(testKeys));
+  return hit ? hit.price : null;
+}

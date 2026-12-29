@@ -367,7 +367,7 @@
       <a href="../index.html" style="color:var(--brown);">홈</a>&nbsp;›&nbsp;검사 담기
     </div>
     <h1>검사 담기</h1>
-    <p>원하는 검사를 선택 → 가격 확인 → 문의 내용 복사 → 크몽에서 결제 문의<br><small style="color:var(--text-muted);">2개 이상 구매 시 2~15% 할인 적용 (TCI 포함 시 3%p 낮게 적용)</small></p>
+    <p>원하는 검사를 선택 → 가격 확인 → 문의 내용 복사 → 크몽에서 결제 문의<br><small style="color:var(--text-muted);">2개 이상 구매 시 2~15% 할인 적용 (TCI 포함 시 3%p 낮게 적용) · 크몽 세트와 구성이 같으면 크몽 세트 금액으로 적용</small></p>
     <div class="discount-badges">
       <div class="disc-badge" id="badge2">2개 &nbsp;2~5% 할인</div>
       <div class="disc-badge" id="badge3">3개 &nbsp;7~10% 할인</div>
@@ -586,6 +586,10 @@ function computeLocalPkgPrice(testKeys) {
   const paidKeys = testKeys.filter(k => k !== 'sct' && !(prices[k]?.free));
   const hasTci   = paidKeys.includes('tci');
   const total    = paidKeys.reduce((sum, k) => sum + (prices[k]?.price || 0), 0);
+  const kmong    = typeof kmongSetPrice === 'function' ? kmongSetPrice(testKeys) : null;
+  if (kmong !== null) { // 크몽 세트 가격 우선
+    return { total: Math.max(total, kmong), discounted: kmong, rate: Math.max(0, 1 - kmong / total) };
+  }
   const rate     = discountRate(paidKeys.length, hasTci);
   const raw      = Math.round(total * (1 - rate));
   return { total, discounted: charmPrice(raw), rate };
@@ -615,6 +619,17 @@ function getUnifiedCart() {
   const sctFree = sctOn && reviewPledged && allPaidKeys.length > 0;
   const sctCharge = sctOn ? (sctFree ? 0 : SCT_PRICE) : 0;
   const displaySubtotal = paidSum + (sctOn ? SCT_PRICE : 0);
+
+  // 담은 구성이 크몽 세트와 똑같으면 크몽 금액으로
+  const pkgHasSct = Object.entries(pkgQuantities).some(([k, q]) => q > 0 && PKG_INFO[k]?.testKeys.includes('sct'));
+  const sctInSet  = !pkgHasSct && sctCharge > 0 ? kmongSetPrice([...allPaidKeys, 'sct']) : null;
+  const baseSet   = kmongSetPrice(pkgHasSct ? [...allPaidKeys, 'sct'] : allPaidKeys);
+  if (sctInSet !== null || baseSet !== null) {
+    const final   = sctInSet !== null ? sctInSet : baseSet + sctCharge;
+    const setDisc = displaySubtotal - (sctFree ? SCT_PRICE : 0) - final; // 음수면 세트 금액이 더 높음
+    const pct     = Math.max(0, Math.round(setDisc / displaySubtotal * 100));
+    return { allPaidKeys, hasTci, rate: pct / 100, pct, paidSum, discAmt: setDisc, sctOn, sctFree, displaySubtotal, charmDisc: 0, final, isSet: true };
+  }
   const rawFinal  = paidSum - discAmt + sctCharge;
   const final     = allPaidKeys.length >= 2 ? charmPrice(rawFinal) : rawFinal;
   const charmDisc = rawFinal - final; // 절사 추가할인
@@ -803,7 +818,7 @@ function renderCombinedSummary() {
   const btnInquiry = document.getElementById('btnInquiry');
   const tierStrip  = document.getElementById('tierStrip');
 
-  const { allPaidKeys, hasTci, pct, paidSum, discAmt, sctOn, sctFree, displaySubtotal, charmDisc, final } = getUnifiedCart();
+  const { allPaidKeys, hasTci, pct, paidSum, discAmt, sctOn, sctFree, displaySubtotal, charmDisc, final, isSet } = getUnifiedCart();
   const pc = allPaidKeys.length;
 
   const hasPkgs  = typeof PKG_INFO !== 'undefined' && Object.values(pkgQuantities).some(q => q > 0);
@@ -811,9 +826,9 @@ function renderCombinedSummary() {
   const hasAny   = hasPkgs || hasUnits || sctOn;
 
   // 배지 강조
-  document.getElementById('badge2').classList.toggle('active', pc === 2);
-  document.getElementById('badge3').classList.toggle('active', pc === 3);
-  document.getElementById('badge4').classList.toggle('active', pc >= 4);
+  document.getElementById('badge2').classList.toggle('active', !isSet && pc === 2);
+  document.getElementById('badge3').classList.toggle('active', !isSet && pc === 3);
+  document.getElementById('badge4').classList.toggle('active', !isSet && pc >= 4);
 
   if (!hasAny) {
     summaryEl.innerHTML = '<div class="summary-empty">아직 선택한 검사가 없어요</div>';
@@ -890,7 +905,7 @@ function renderCombinedSummary() {
       { label:'4개+', cnt:4, base:0.15, tciBase:0.12 }
     ];
     tierStrip.innerHTML = tiers.map(t => {
-      const isActive = t.cnt === 4 ? pc >= 4 : pc === t.cnt;
+      const isActive = !isSet && (t.cnt === 4 ? pc >= 4 : pc === t.cnt);
       const r = hasTci ? t.tciBase : t.base;
       return `<div class="tier-chip${isActive ? ' current' : ''}">${t.label} ${Math.round(r*100)}% 할인</div>`;
     }).join('');
@@ -899,7 +914,11 @@ function renderCombinedSummary() {
   // 합계
   document.getElementById('subtotalEl').textContent = fmtWon(displaySubtotal);
   const discRow = document.getElementById('discountRow');
-  if (pct > 0) {
+  if (isSet && discAmt !== 0) {
+    discRow.style.display = 'flex';
+    document.getElementById('discountLabel').textContent = discAmt > 0 ? `크몽 세트 할인 (-${pct}%)` : '크몽 세트 금액 적용';
+    document.getElementById('discountEl').textContent    = (discAmt > 0 ? '-' : '+') + fmtWon(Math.abs(discAmt));
+  } else if (!isSet && pct > 0) {
     discRow.style.display = 'flex';
     document.getElementById('discountLabel').textContent = `묶음 구매 할인 (-${pct}%)`;
     document.getElementById('discountEl').textContent    = '-' + fmtWon(discAmt);

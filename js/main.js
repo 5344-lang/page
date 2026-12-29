@@ -201,6 +201,10 @@ function computePkgPrice(testKeys) {
   const paidKeys = testKeys.filter(k => k !== 'sct' && !(prices[k]?.free));
   const hasTci   = paidKeys.includes('tci');
   const total    = paidKeys.reduce((sum, k) => sum + (prices[k]?.price || 0), 0);
+  const kmong    = typeof kmongSetPrice === 'function' ? kmongSetPrice(testKeys) : null;
+  if (kmong !== null) { // 크몽 세트 가격 우선
+    return { total: Math.max(total, kmong), discounted: kmong, rate: Math.max(0, 1 - kmong / total) };
+  }
   const rate     = getDiscount(paidKeys.length, hasTci);
   const raw      = Math.round(total * (1 - rate));
   return { total, discounted: charmPrice(raw), rate };
@@ -252,12 +256,13 @@ const PKG_INFO = {
   },
   pkg_couple: {
     icon: '💑', title: '커플 핏 패키지',
-    tags: ['TCI × 2인', 'KiRi × 2인'],
-    testKeys: ['tci', 'tci', 'kiri', 'kiri'],
-    why: '두 사람이 같은 검사를 받고 결과를 비교할 때 진짜 이해가 시작됩니다. TCI로 기질의 차이를, KiRi로 각자의 관계 패턴을 비교해 "왜 우리는 이런 방식으로 갈등하는가"를 과학적으로 이해하세요.',
+    tags: ['TCI × 2인', 'KiRi × 2인', 'SCT 🎁포함'],
+    testKeys: ['tci', 'tci', 'kiri', 'kiri', 'sct'],
+    why: '두 사람이 같은 검사를 받고 결과를 비교할 때 진짜 이해가 시작됩니다. TCI로 기질의 차이를, KiRi로 각자의 관계 패턴을 비교해 "왜 우리는 이런 방식으로 갈등하는가"를 과학적으로 이해하세요. SCT 문장완성검사도 함께 포함됩니다.',
     steps: [
       { icon: '🧬', name: 'TCI 기질 및 성격검사 × 2인', desc: '두 사람의 기질 차이와 상호작용 방식을 비교 분석합니다.' },
-      { icon: '🤝', name: 'KiRi 대인관계검사 × 2인', desc: '각자의 관계 패턴을 파악하고 갈등의 구조를 이해합니다.' }
+      { icon: '🤝', name: 'KiRi 대인관계검사 × 2인', desc: '각자의 관계 패턴을 파악하고 갈등의 구조를 이해합니다.' },
+      { icon: '💬', name: 'SCT 문장완성검사 (포함)', desc: '관계 속 욕구와 감정을 문장으로 살펴봅니다.' }
     ]
   },
   pkg_exam: {
