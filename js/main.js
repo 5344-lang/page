@@ -47,7 +47,7 @@ const QUIZ = {
       { v:'teen',   label:'13~18세 (청소년)' },
     ]},
     student: { q:'무엇이 가장 고민인가요?', opts:[
-      { v:'career', label:'전공·진로를 못 정하겠어요' },
+      { v:'career', label:'대학 전공을 못 정하겠어요 (고등학생)' },
       { v:'study',  label:'공부법·집중력이 고민이에요' },
       { v:'mental', label:'시험 때마다 멘탈이 흔들려요' },
     ]},
@@ -59,7 +59,7 @@ const QUIZ = {
     'self+mind':        ['rs', 'pkg_mental', { title:'마음 회복 심층 패키지', tests:['tci','rs','pai','sct'], why:'기질(TCI)과 회복탄력성(RS)에 PAI 성격평가를 더해 지금의 정서 상태까지 함께 살핍니다. SCT는 무료로 포함돼요.' }],
     'self+relation':    ['kiri', 'pkg_relation1', { title:'관계 패턴 심층 패키지', tests:['tci','kiri','pai','sct'], why:'타고난 기질(TCI)과 관계 패턴(KiRi)에 PAI를 더해, 관계에서 반복되는 반응의 이유까지 봅니다. SCT는 무료로 포함돼요.' }],
     'self+work':        ['ieej', { title:'번아웃 기본 케어', tests:['ieej','rs'], why:'직무 스트레스(IEEJ)가 얼마나 쌓였는지와 버틸 힘(RS 회복탄력성)이 얼마나 남았는지를 함께 봅니다.' }, 'pkg_burnout'],
-    'self+career':      ['kcmii', { title:'진로 기본 패키지', tests:['kcmii','cst'], why:'흥미에 맞는 전공·직무 방향(KCMII-2)과 나의 성격 강점(CST)을 함께 봅니다.' }, 'pkg_career'],
+    'self+career':      ['cst', { title:'진로 기본 패키지', tests:['cst','tci'], why:'내가 잘 쓰는 강점(CST)과 타고난 기질(TCI)을 함께 보며 나에게 맞는 일하는 방식을 찾습니다.' }, { title:'진로 심층 패키지', tests:['cst','tci','kocean'], why:'강점(CST)과 기질(TCI)에 지금의 성격(K-OCEAN)까지 더해 어떤 일과 환경이 맞는지 살펴봅니다.' }],
     'self+univ':        ['cat', 'pkg_univ', { title:'대학생 적응 심층 패키지', tests:['cat','mindfit','rs','tci'], why:'대학 적응력, 적응 역량, 회복탄력성에 타고난 기질(TCI)까지 더해 어려움의 원인을 함께 봅니다.' }],
     'couple+fight':     [{ title:'커플 기질 비교', tests:['tci','tci'], why:'두 사람이 각자 TCI를 받아 타고난 기질 차이와 부딪히는 지점을 비교합니다.' }, 'pkg_couple', null],
     'couple+marry':     [{ title:'커플 기질 비교', tests:['tci','tci'], why:'두 사람이 각자 TCI를 받아 타고난 기질 차이와 부딪히는 지점을 비교합니다.' }, 'pkg_couple', null],
