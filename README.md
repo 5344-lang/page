@@ -6,7 +6,7 @@
 ## 🔗 링크
 
 - **GitHub Pages URL**: `https://5344-lang.github.io/page/`
-- **크몽 문의**: https://kmong.com/gig/766983
+- **크몽 문의**: https://kmong.com/gig/766983 (검사·패키지별 상품은 `js/links.js`의 `KMONG`, `kmongUrlFor`)
 - **똑심마인드 키즈**: https://5344-lang.github.io/kids/
 
 ## 📁 파일 구조

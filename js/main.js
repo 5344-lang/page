@@ -401,9 +401,7 @@ function openPkgModal(key) {
       </div>
     </div>`).join('');
 
-  const pkgUrl = (typeof STORE_LINKS !== 'undefined' && STORE_LINKS[key])
-    ? STORE_LINKS[key]
-    : (typeof CONTACT_URL !== 'undefined' ? CONTACT_URL : STORE_URL);
+  const pkgUrl = typeof kmongUrlFor === 'function' ? kmongUrlFor(d.testKeys) : STORE_URL;
   const actions = document.getElementById('pkgMActions');
 
   // 담기 + 바로 문의
@@ -570,9 +568,12 @@ function applyStoreLinks() {
     return (url && url.trim()) ? url : (CONTACT_URL || STORE_LINKS.store);
   }
 
+  // 검사 소개 페이지의 문의하기는 그 검사가 있는 상품으로
+  const page = location.pathname.split('/').pop().replace('.html', '') || 'index';
+
   // 1. [data-store] 속성 링크 일괄 적용
   document.querySelectorAll('[data-store]').forEach(el => {
-    const url = resolveUrl(el.dataset.store);
+    const url = resolveUrl(el.dataset.store === 'store' && STORE_LINKS[page] ? page : el.dataset.store);
     if (el.tagName === 'A') {
       el.href = url;
     } else {
@@ -582,7 +583,6 @@ function applyStoreLinks() {
   });
 
   // 2. .btn-store → 현재 파일명으로 자동 감지하여 링크 적용
-  const page = location.pathname.split('/').pop().replace('.html', '') || 'index';
   document.querySelectorAll('.btn-store').forEach(el => { el.href = resolveUrl(page); });
 }
 

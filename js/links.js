@@ -3,43 +3,54 @@
    이 파일만 수정하면 사이트 전체 링크가 한 번에 바뀝니다.
    ============================================================ */
 
-const CONTACT_URL = 'https://kmong.com/gig/766983';
+// 크몽 상품 (2026-12-30 확인)
+const KMONG = {
+  single:    'https://kmong.com/gig/766983',  // 성격검사 1종 골라 받기 (TCI, GOLDEN, K-OCEAN)
+  character: 'https://kmong.com/gig/769809',  // 성격검사 해석 (TCI, K-OCEAN, GOLDEN, SCT 묶음)
+  career:    'https://kmong.com/gig/769886',  // 진로·전공 적성검사 (KCMII-2)
+  burnout:   'https://kmong.com/gig/769890',  // 번아웃·직무스트레스 (IEEJ)
+  couple:    'https://kmong.com/gig/769883',  // 커플 심리검사 (2인)
+  parenting: 'https://kmong.com/gig/769878',  // 아이 기질·부모 양육태도 (PAT-2)
+};
 
+// 전체 메뉴의 문의하기, 딱 맞는 상품이 없는 검사가 가는 곳
+const CONTACT_URL = KMONG.single;
+
+// 검사 1개만 고를 때
 const STORE_LINKS = {
   store: CONTACT_URL,
-  tci:    CONTACT_URL,
-  kocean: CONTACT_URL,
-  golden: CONTACT_URL,
-  rs:     CONTACT_URL,
-  kiri:   CONTACT_URL,
-  pai:    CONTACT_URL,
-  cst:    CONTACT_URL,
-  sct:    CONTACT_URL,
-  mlst:   CONTACT_URL,
-  kcmii:  CONTACT_URL,
-  sts:     CONTACT_URL,
-  pat:     CONTACT_URL,
+  tci:    KMONG.single,
+  kocean: KMONG.single,
+  golden: KMONG.single,
+  kcmii:  KMONG.career,
+  ieej:   KMONG.burnout,
+  sts:    KMONG.parenting,
+  pat:    KMONG.parenting,
+  // 아래는 크몽에 단품이 없어 문의로 받는 검사
+  rs:      CONTACT_URL,
+  kiri:    CONTACT_URL,
+  pai:     CONTACT_URL,
+  cst:     CONTACT_URL,
+  sct:     CONTACT_URL,
+  mlst:    CONTACT_URL,
   neo:     CONTACT_URL,
   mindfit: CONTACT_URL,
   cat:     CONTACT_URL,
-  ieej:    CONTACT_URL,
-  pkg_personality: CONTACT_URL,
-  pkg_mental:      CONTACT_URL,
-  pkg_relation:    CONTACT_URL,
-  pkg_relation1:   CONTACT_URL,
-  pkg_teen:        CONTACT_URL,
-  pkg_couple:      CONTACT_URL,
-  pkg_exam:        CONTACT_URL,
-  pkg_parenting:         CONTACT_URL,
-  pkg_parenting_infant:  CONTACT_URL,
-  pkg_parenting_elem:    CONTACT_URL,
-  pkg_parenting_school:  CONTACT_URL,
-  pkg_career:            CONTACT_URL,
-  pkg_univ:        CONTACT_URL,
-  pkg_burnout:     CONTACT_URL,
-  pkg_neo:         CONTACT_URL,
-  pkg_deepdive:    CONTACT_URL,
 };
+
+// 패키지와 장바구니: 들어 있는 검사를 보고 가장 가까운 상품을 고릅니다. 위에 있는 조건이 먼저예요.
+function kmongUrlFor(testKeys) {
+  const keys = testKeys.filter(k => k !== 'sct');
+  const has  = (...list) => list.some(k => keys.includes(k));
+  if (keys.length <= 1)            return STORE_LINKS[keys[0] || 'sct'] || CONTACT_URL;
+  if (has('pat', 'sts'))           return KMONG.parenting;
+  if (has('ieej'))                 return KMONG.burnout;
+  if (has('kcmii', 'mlst', 'cat')) return KMONG.career;
+  const forTwo = has('tci', 'golden', 'kiri') && keys.every(k => keys.filter(x => x === k).length === 2);
+  if (forTwo)                      return KMONG.couple;
+  if (has('tci', 'golden', 'kocean')) return KMONG.character;
+  return CONTACT_URL;
+}
 
 /* ============================================================
    가격 설정 — active: true = 판매중 / false = 판매중지
