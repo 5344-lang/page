@@ -340,7 +340,7 @@
         <textarea id="concern-4" placeholder="지금 내게 가장 필요하다고 느끼는 것, 바라는 변화 등"></textarea>
       </div>
       <div class="concern-field">
-        <label>상담자에게 하고 싶은 말</label>
+        <label>더 전하고 싶은 말</label>
         <textarea id="concern-5" placeholder="위 항목 외에 AI에게 추가로 전달하고 싶은 내용"></textarea>
       </div>
     </div>
@@ -379,47 +379,56 @@
           </button>
         </div>
         <div id="tci-sub-body" style="display:none; margin-top:12px;">
+          <p class="field-hint" style="margin:0 0 6px;">결과지 2쪽 그래프에서 점이 가운데 띠(-1SD~+1SD)의 왼쪽이면 낮음, 안이면 가운데, 오른쪽이면 높음이에요.</p>
           <p class="sub-label green">NS 하위척도</p>
           <div class="field-row">
-            <div class="field-group"><label>NS1 탐험적 흥분</label><input type="number" id="tci-ns1" placeholder="백분위" min="0" max="100"></div>
-            <div class="field-group"><label>NS2 충동성</label><input type="number" id="tci-ns2" placeholder="백분위" min="0" max="100"></div>
-            <div class="field-group"><label>NS3 사치·무절제</label><input type="number" id="tci-ns3" placeholder="백분위" min="0" max="100"></div>
-            <div class="field-group"><label>NS4 무질서·자유</label><input type="number" id="tci-ns4" placeholder="백분위" min="0" max="100"></div>
+            <div class="field-group"><label for="tci-ns1">NS1 탐색적 흥분</label><select id="tci-ns1"><option value="">선택</option><option>낮음</option><option>가운데</option><option>높음</option></select></div>
+            <div class="field-group"><label for="tci-ns2">NS2 충동성</label><select id="tci-ns2"><option value="">선택</option><option>낮음</option><option>가운데</option><option>높음</option></select></div>
+            <div class="field-group"><label for="tci-ns3">NS3 무절제</label><select id="tci-ns3"><option value="">선택</option><option>낮음</option><option>가운데</option><option>높음</option></select></div>
+            <div class="field-group"><label for="tci-ns4">NS4 자유분방</label><select id="tci-ns4"><option value="">선택</option><option>낮음</option><option>가운데</option><option>높음</option></select></div>
           </div>
           <p class="sub-label green">HA 하위척도</p>
           <div class="field-row">
-            <div class="field-group"><label>HA1 예상불안</label><input type="number" id="tci-ha1" placeholder="백분위" min="0" max="100"></div>
-            <div class="field-group"><label>HA2 불확실성 공포</label><input type="number" id="tci-ha2" placeholder="백분위" min="0" max="100"></div>
-            <div class="field-group"><label>HA3 낯가림·수줍음</label><input type="number" id="tci-ha3" placeholder="백분위" min="0" max="100"></div>
-            <div class="field-group"><label>HA4 피로·무력감</label><input type="number" id="tci-ha4" placeholder="백분위" min="0" max="100"></div>
+            <div class="field-group"><label for="tci-ha1">HA1 예기불안</label><select id="tci-ha1"><option value="">선택</option><option>낮음</option><option>가운데</option><option>높음</option></select></div>
+            <div class="field-group"><label for="tci-ha2">HA2 불확실성에 대한 두려움</label><select id="tci-ha2"><option value="">선택</option><option>낮음</option><option>가운데</option><option>높음</option></select></div>
+            <div class="field-group"><label for="tci-ha3">HA3 낯선 사람에 대한 수줍음</label><select id="tci-ha3"><option value="">선택</option><option>낮음</option><option>가운데</option><option>높음</option></select></div>
+            <div class="field-group"><label for="tci-ha4">HA4 쉽게 지침</label><select id="tci-ha4"><option value="">선택</option><option>낮음</option><option>가운데</option><option>높음</option></select></div>
           </div>
           <p class="sub-label green">RD 하위척도</p>
           <div class="field-row">
-            <div class="field-group"><label>RD1 감상성</label><input type="number" id="tci-rd1" placeholder="백분위" min="0" max="100"></div>
-            <div class="field-group"><label>RD3 애착</label><input type="number" id="tci-rd3" placeholder="백분위" min="0" max="100"></div>
-            <div class="field-group"><label>RD4 의존성</label><input type="number" id="tci-rd4" placeholder="백분위" min="0" max="100"></div>
+            <div class="field-group"><label for="tci-rd1">RD1 정서적 감수성</label><select id="tci-rd1"><option value="">선택</option><option>낮음</option><option>가운데</option><option>높음</option></select></div>
+            <div class="field-group"><label for="tci-rd2">RD2 정서적 개방성</label><select id="tci-rd2"><option value="">선택</option><option>낮음</option><option>가운데</option><option>높음</option></select></div>
+            <div class="field-group"><label for="tci-rd3">RD3 친밀감</label><select id="tci-rd3"><option value="">선택</option><option>낮음</option><option>가운데</option><option>높음</option></select></div>
+            <div class="field-group"><label for="tci-rd4">RD4 의존</label><select id="tci-rd4"><option value="">선택</option><option>낮음</option><option>가운데</option><option>높음</option></select></div>
+          </div>
+          <p class="sub-label green">PS 하위척도</p>
+          <div class="field-row">
+            <div class="field-group"><label for="tci-ps1">PS1 근면</label><select id="tci-ps1"><option value="">선택</option><option>낮음</option><option>가운데</option><option>높음</option></select></div>
+            <div class="field-group"><label for="tci-ps2">PS2 끈기</label><select id="tci-ps2"><option value="">선택</option><option>낮음</option><option>가운데</option><option>높음</option></select></div>
+            <div class="field-group"><label for="tci-ps3">PS3 성취에 대한 야망</label><select id="tci-ps3"><option value="">선택</option><option>낮음</option><option>가운데</option><option>높음</option></select></div>
+            <div class="field-group"><label for="tci-ps4">PS4 완벽주의</label><select id="tci-ps4"><option value="">선택</option><option>낮음</option><option>가운데</option><option>높음</option></select></div>
           </div>
           <p class="sub-label green">SD 하위척도</p>
           <div class="field-row">
-            <div class="field-group"><label>SD1 책임감</label><input type="number" id="tci-sd1" placeholder="백분위" min="0" max="100"></div>
-            <div class="field-group"><label>SD2 목적의식</label><input type="number" id="tci-sd2" placeholder="백분위" min="0" max="100"></div>
-            <div class="field-group"><label>SD3 자원활용능력</label><input type="number" id="tci-sd3" placeholder="백분위" min="0" max="100"></div>
-            <div class="field-group"><label>SD4 자기수용</label><input type="number" id="tci-sd4" placeholder="백분위" min="0" max="100"></div>
-            <div class="field-group"><label>SD5 일치된 의지</label><input type="number" id="tci-sd5" placeholder="백분위" min="0" max="100"></div>
+            <div class="field-group"><label for="tci-sd1">SD1 책임감</label><select id="tci-sd1"><option value="">선택</option><option>낮음</option><option>가운데</option><option>높음</option></select></div>
+            <div class="field-group"><label for="tci-sd2">SD2 목적의식</label><select id="tci-sd2"><option value="">선택</option><option>낮음</option><option>가운데</option><option>높음</option></select></div>
+            <div class="field-group"><label for="tci-sd3">SD3 유능감</label><select id="tci-sd3"><option value="">선택</option><option>낮음</option><option>가운데</option><option>높음</option></select></div>
+            <div class="field-group"><label for="tci-sd4">SD4 자기수용</label><select id="tci-sd4"><option value="">선택</option><option>낮음</option><option>가운데</option><option>높음</option></select></div>
+            <div class="field-group"><label for="tci-sd5">SD5 자기일치</label><select id="tci-sd5"><option value="">선택</option><option>낮음</option><option>가운데</option><option>높음</option></select></div>
           </div>
           <p class="sub-label green">CO 하위척도</p>
           <div class="field-row">
-            <div class="field-group"><label>CO1 사회적 수용</label><input type="number" id="tci-co1" placeholder="백분위" min="0" max="100"></div>
-            <div class="field-group"><label>CO2 공감</label><input type="number" id="tci-co2" placeholder="백분위" min="0" max="100"></div>
-            <div class="field-group"><label>CO3 이타심</label><input type="number" id="tci-co3" placeholder="백분위" min="0" max="100"></div>
-            <div class="field-group"><label>CO4 협조성</label><input type="number" id="tci-co4" placeholder="백분위" min="0" max="100"></div>
-            <div class="field-group"><label>CO5 순수한 양심</label><input type="number" id="tci-co5" placeholder="백분위" min="0" max="100"></div>
+            <div class="field-group"><label for="tci-co1">CO1 타인수용</label><select id="tci-co1"><option value="">선택</option><option>낮음</option><option>가운데</option><option>높음</option></select></div>
+            <div class="field-group"><label for="tci-co2">CO2 공감</label><select id="tci-co2"><option value="">선택</option><option>낮음</option><option>가운데</option><option>높음</option></select></div>
+            <div class="field-group"><label for="tci-co3">CO3 이타성</label><select id="tci-co3"><option value="">선택</option><option>낮음</option><option>가운데</option><option>높음</option></select></div>
+            <div class="field-group"><label for="tci-co4">CO4 관대함</label><select id="tci-co4"><option value="">선택</option><option>낮음</option><option>가운데</option><option>높음</option></select></div>
+            <div class="field-group"><label for="tci-co5">CO5 공평</label><select id="tci-co5"><option value="">선택</option><option>낮음</option><option>가운데</option><option>높음</option></select></div>
           </div>
           <p class="sub-label green">ST 하위척도</p>
           <div class="field-row">
-            <div class="field-group"><label>ST1 창조적 자기망각</label><input type="number" id="tci-st1" placeholder="백분위" min="0" max="100"></div>
-            <div class="field-group"><label>ST2 우주와의 동일시</label><input type="number" id="tci-st2" placeholder="백분위" min="0" max="100"></div>
-            <div class="field-group"><label>ST3 영적 수용</label><input type="number" id="tci-st3" placeholder="백분위" min="0" max="100"></div>
+            <div class="field-group"><label for="tci-st1">ST1 창조적 자기망각</label><select id="tci-st1"><option value="">선택</option><option>낮음</option><option>가운데</option><option>높음</option></select></div>
+            <div class="field-group"><label for="tci-st2">ST2 우주만물과의 일체감</label><select id="tci-st2"><option value="">선택</option><option>낮음</option><option>가운데</option><option>높음</option></select></div>
+            <div class="field-group"><label for="tci-st3">ST3 영성수용</label><select id="tci-st3"><option value="">선택</option><option>낮음</option><option>가운데</option><option>높음</option></select></div>
           </div>
         </div>
 
@@ -442,6 +451,7 @@
         <p class="sub-label">타당도 척도</p>
         <div class="field-row">
           <div class="field-group"><label>VRIN</label><input type="number" id="mmpi-vrin" placeholder="T점수"></div>
+          <div class="field-group"><label>TRIN</label><input type="number" id="mmpi-trin" placeholder="T점수"></div>
           <div class="field-group"><label>F (비전형)</label><input type="number" id="mmpi-f" placeholder="T점수"></div>
           <div class="field-group"><label>L (부인)</label><input type="number" id="mmpi-l" placeholder="T점수"></div>
           <div class="field-group"><label>K (교정)</label><input type="number" id="mmpi-k" placeholder="T점수"></div>
@@ -452,9 +462,10 @@
           <div class="field-group"><label>2번 우울</label><input type="number" id="mmpi-2" placeholder="T점수"></div>
           <div class="field-group"><label>3번 히스테리</label><input type="number" id="mmpi-3" placeholder="T점수"></div>
           <div class="field-group"><label>4번 반사회성</label><input type="number" id="mmpi-4" placeholder="T점수"></div>
+          <div class="field-group"><label>5번 남성성-여성성</label><input type="number" id="mmpi-5" placeholder="T점수"></div>
           <div class="field-group"><label>6번 편집증</label><input type="number" id="mmpi-6" placeholder="T점수"></div>
           <div class="field-group"><label>7번 강박증</label><input type="number" id="mmpi-7" placeholder="T점수"></div>
-          <div class="field-group"><label>8번 정신분열</label><input type="number" id="mmpi-8" placeholder="T점수"></div>
+          <div class="field-group"><label>8번 조현병</label><input type="number" id="mmpi-8" placeholder="T점수"></div>
           <div class="field-group"><label>9번 경조증</label><input type="number" id="mmpi-9" placeholder="T점수"></div>
           <div class="field-group"><label>0번 내향성</label><input type="number" id="mmpi-0" placeholder="T점수"></div>
         </div>
@@ -547,7 +558,7 @@
     <!-- 기타 -->
     <div class="ac">
       <div class="ac-hd">
-        <div class="ac-title">기타 검사 결과 <span class="ac-sub">NEO, Holland, PAI 등</span></div>
+        <div class="ac-title">기타 검사 결과 <span class="ac-sub">RS, KiRi, PAI, NEO 등</span></div>
         <div class="toggle-group">
           <button class="toggle-btn" id="etc-yes" onclick="setToggle(event,'etc',true)">실시함</button>
           <button class="toggle-btn active-no" id="etc-no" onclick="setToggle(event,'etc',false)">해당 없음</button>
@@ -556,7 +567,7 @@
       <div class="ac-body hidden" id="body-etc">
         <div class="field-group" style="margin-top:12px;">
           <label>검사명 및 주요 결과 (자유 입력)</label>
-          <textarea id="etc-content" placeholder="예) NEO 성격검사: 개방성 82%, 신경증 71%&#10;Holland: RIA 코드, 1순위 현실형"></textarea>
+          <textarea id="etc-content" placeholder="예) RS 회복탄력성: 전체 백분위 38, 감정조절 백분위 19&#10;KiRi: 온정 T점수 60"></textarea>
         </div>
       </div>
       <div class="ac-body skipped" id="body-etc-skip">해당 검사를 실시하지 않았습니다.</div>
@@ -630,6 +641,14 @@
         </li>
       </ol>
 
+      <div class="field-group" style="margin:20px 0 4px;">
+        <label for="pdf-who">누구의 결과인가요?</label>
+        <select id="pdf-who">
+          <option value="self">내 결과</option>
+          <option value="couple">두 사람의 결과 (커플, 부부)</option>
+          <option value="child">아이의 결과 (보호자가 읽어요)</option>
+        </select>
+      </div>
       <p style="font-weight:700; font-size:.9rem; margin: 20px 0 4px; color:var(--brown-dark);">현재 고민 상황 (선택)</p>
       <div class="concern-card" style="margin-bottom:16px;">
         <h3 style="display:none;"></h3>
@@ -651,7 +670,7 @@
           <textarea id="pdf-concern-4" placeholder="지금 내게 가장 필요하다고 느끼는 것, 바라는 변화 등"></textarea>
         </div>
         <div class="concern-field">
-          <label>상담자에게 하고 싶은 말</label>
+          <label>더 전하고 싶은 말</label>
           <textarea id="pdf-concern-5" placeholder="위 항목 외에 AI에게 추가로 전달하고 싶은 내용"></textarea>
         </div>
       </div>
@@ -714,35 +733,79 @@
   function v(id) { const el=document.getElementById(id); return el ? el.value.trim() : ''; }
 
   // ── 공통 프롬프트 (수치 입력 / PDF 모드 공용) ──
-  function buildHead(mode) {
-    const intro = mode === 'pdf'
-      ? '당신은 심리검사 결과를 쉬운 말로 풀어 설명하는 상담심리 해석 도우미입니다.\n\n첨부된 심리검사 결과지 PDF를 바탕으로, 제가 저 자신을 깊이 이해할 수 있도록 통합 분석을 제공해 주세요.'
-      : '당신은 심리검사 결과를 쉬운 말로 풀어 설명하는 상담심리 해석 도우미입니다.\n\n아래 검사 결과를 바탕으로, 제가 저 자신을 깊이 이해할 수 있도록 통합 분석을 제공해 주세요.';
+  // who: self(내 결과) / couple(두 사람) / child(아이 결과를 보호자가 읽음)
+  const WHO = {
+    self: {
+      ask: '제가 저를 이해할 수 있게 해석해 주세요.',
+      life: '생활에서 보일 수 있는 모습: 직장, 학교, 집, 관계에서 있을 법한 장면으로 써 주세요.',
+      scene: '하루의 흐름(아침, 낮, 저녁, 잠들기 전)에 점수를 겹쳐서, 어느 때 어떤 점수가 함께 움직일 수 있는지 보여 주세요.',
+      good: '강점과 지치기 쉬운 지점: 각각 2~3개를 근거 점수와 함께 적어 주세요.',
+      todo: '해 볼 것: 이번 주에 시작할 수 있는 행동 2~4개를 적고, 어떤 점수 때문에 권하는지 붙여 주세요. 학습 검사가 있으면 공부 방법을, 전공이나 진로 검사가 있으면 살펴볼 전공과 직업 방향을 넣어 주세요.',
+      extra: ''
+    },
+    couple: {
+      ask: '두 사람의 결과예요. 저희가 서로를 이해할 수 있게 해석해 주세요.',
+      life: '생활에서 보일 수 있는 모습: 연락, 약속, 다툼, 화해처럼 두 사람 사이에서 있을 법한 장면으로 써 주세요.',
+      scene: '한 번의 다툼이 시작되어 풀릴 때까지를 순서대로 적고, 장면마다 두 사람 쪽을 나란히 놓아 어떤 점수가 함께 움직일 수 있는지 보여 주세요.',
+      good: '두 사람의 강점과 지치기 쉬운 때: 사람마다 따로 적고, 서로 채워 주는 부분도 적어 주세요.',
+      todo: '함께 해 볼 것: 두 사람이 같이 지킬 수 있는 약속 2~3개를 적고, 어떤 점수 차이 때문에 권하는지 붙여 주세요. 한 사람만 애쓰는 약속은 피해 주세요.',
+      extra: '\n- 점수는 두 사람을 나란히 놓고, 높고 낮음과 함께 두 점수의 거리도 봐 주세요. 한쪽을 문제의 원인으로 말하지 말고, 헤어질지 계속 만날지도 판정하지 마세요.'
+    },
+    child: {
+      ask: '아이의 결과이고, 읽는 사람은 보호자예요. 아이를 이해하고 도울 수 있게 해석해 주세요.',
+      life: '생활에서 보일 수 있는 모습: 숙제할 때, 새로운 일을 만났을 때, 속상할 때처럼 집과 학교에서 있을 법한 장면으로 써 주세요.',
+      scene: '아이의 하루(등교, 수업, 숙제, 잠들기 전)에 점수를 겹쳐서, 어느 때 어떤 점수가 함께 움직일 수 있는지 보여 주세요.',
+      good: '아이의 강점과 힘들어하기 쉬운 때: 각각 2~3개를 근거 점수와 함께 적어 주세요.',
+      todo: '4주 동안 해 볼 것: 한 주에 하나씩, 아이와 보호자가 할 일을 나눠 적고 어떤 점수 때문에 권하는지 붙여 주세요. 학습 검사가 있으면 공부 방법을, 진로 검사가 있으면 함께 살펴볼 방향을 넣어 주세요.',
+      extra: '\n- 아이는 아직 자라는 중이에요. "원래 이런 아이"라고 못 박지 말고, 다른 아이와 견주지 마세요.\n- 부모 양육태도 검사는 아이가 아니라 보호자의 결과예요. 아이 점수와 나눠서 읽고, 보호자를 탓하지 마세요.'
+    }
+  };
 
-    return intro + `
+  function buildHead(mode, who = 'self') {
+    const w = WHO[who];
+    const src = mode === 'pdf' ? '첨부한 심리검사 결과지' : '아래에 적은 심리검사 점수';
+    return `당신은 심리검사 결과를 쉬운 우리말로 풀어 주는 해석 도우미입니다.
+${src}를 읽어 주세요. ${w.ask}
 
-[분석 원칙]
-1. 숫자를 단순히 나열하지 말고, "내가 왜 이런 감정을 느끼고 이런 행동을 반복하는지" 이유를 연결해 설명해 주세요.
-2. 병리나 문제 중심이 아니라 강점과 보호 요인, 성장 가능성을 함께 이야기해 주세요. 낮은 점수도 결함이 아니라 하나의 특성으로 설명해 주세요.
-3. 검사 간 결과가 서로 달라 보이는 지점이 있다면 모순으로 넘기지 말고, 내면의 복합적인 모습을 이해하는 단서로 활용해 주세요.
-4. 전문 용어는 최대한 풀어서 따뜻하고 일상적인 말로 설명해 주세요.
-5. 모든 해석에는 근거가 되는 척도명, 수치, 또는 문항 내용을 괄호로 함께 적어주세요. (예: 위험회피 상위 85%)
-6. 결과지나 입력에서 근거를 찾을 수 없는 내용은 "추측입니다"라고 표시하고, 모든 해석은 단정하지 말고 가능성(가설)으로 말해 주세요. 의학적·임상적 진단명은 붙이지 마세요.
-7. PAI나 MMPI-2 같은 임상 척도는 진단이 아니라 현재 심리 상태의 경향으로만 설명하고, 타당도 척도(일관성, 인상 관리 등)를 가장 먼저 고려해 주세요.
-8. SCT(문장완성검사)는 단독으로 단정 짓지 말고, 다른 객관적 검사 결과를 보완하고 맥락을 이해하는 참고 자료로만 사용해 주세요.
-9. 각 항목은 너무 길어지지 않게 4~6문장(1~2문단) 안팎으로 읽기 편하게 써주세요. (마지막 한 줄 요약 제외)
-10. 입력 내용이나 첨부된 결과지(예: 자살관념 척도, 문장완성 응답 등)에서 자해·자살 생각이나 극심한 절망감이 드러나면, 분석보다 먼저 그 마음을 따뜻하게 다루고 자살예방 상담전화 109, 정신건강 상담전화 1577-0199, 가까운 전문가 상담을 최우선으로 안내해 주세요.
-11. 마지막에 반드시 다음 문구를 적어주세요: "※ 이 분석은 AI 해석이며, 정확한 임상 진단은 전문 상담사와 상담하시기 바랍니다."
+[먼저 지킬 것]
+- 결과지나 제가 적은 글에서 자해, 자살 생각이나 심한 절망감이 보이면 해석보다 먼저 그 마음을 살펴 주세요. 자살예방 상담전화 109(24시간), 정신건강 상담전화 1577-0199와 가까운 전문가를 맨 앞에 안내해 주세요.
+- 진단명은 붙이지 마세요. 해석은 단정하지 말고 가능성으로 말해 주세요.
+- 결과지와 제가 적은 글에 있는 점수와 내용만 쓰세요. 없는 점수는 짐작해서 채우지 말고, 근거가 약한 말에는 "추측입니다"라고 적어 주세요.
 
-[출력 구조]
-1. 지금 나의 심리 상태 요약
-2. 나의 핵심 에너지와 기질 (TCI가 있으면 기질 분석을 중심으로, 다른 검사 조합이라면 주된 정서 반응과 내면의 동력을 중심으로 설명)
-3. 내가 만들어온 나 — 강점 및 대처 방식
-4. 내 마음속 반복 패턴 — 결과에서 근거가 보이는 범위의 마음 습관 (가능성으로만 제시)
-5. 관계 속의 나 — 대인관계 패턴과 거리 조절 방식
-6. 지금 이 고민의 의미 (고민이 없다면 "이 결과가 일상에서 갖는 의미"로 대체)
-7. 나를 돌보고 성장하기 위한 구체적인 제언
-8. 한 줄 핵심 요약: "당신은 이런 사람입니다"`;
+[점수 읽는 기준]
+- 백분위는 같은 집단 100명을 낮은 점수부터 세웠을 때의 위치예요. 백분위 85는 높은 쪽이고 "상위 15%"와 같은 말이에요. "상위 85%"로 쓰지 마세요. T점수는 평균이 50인 점수라 백분위와 섞어 읽지 마세요.
+- TCI, JTCI: 백분위 30 이하 낮음, 70 이상 높음. 하위척도는 문항이 적어 참고로만 봐 주세요.
+- STS: T점수 45 미만 낮음, 55 초과 높음.
+- RS: 백분위 25 미만 노력 요함, 75 이상 양호.
+- MMPI-2: 타당도 척도를 먼저 보고, 임상 척도는 T점수 65 이상을 높은 것으로 봐 주세요. MMPI-2와 PAI는 진단이 아니라 요즘 마음 상태의 경향으로만 설명해 주세요.
+- KiRi: 높음과 낮음 구분이 없으니 점수만 적어 주세요.
+- 그 밖의 검사: 결과지에 적힌 수준을 그대로 따르고, 기준이 없으면 높다거나 낮다고 정하지 마세요.
+- SCT(문장완성검사): 점수가 없어요. 되풀이되는 주제를 찾아 다른 검사와 맞춰 보는 데 쓰고, 한 문장만으로 결론 내리지 마세요.${w.extra}
+
+[쓰는 방법]
+- 해석마다 근거를 괄호로 붙여 주세요. 예: (위험회피 백분위 85), (SCT 32번)
+- 점수를 하나씩 풀이하고 끝내지 말고, 점수끼리 함께 놓았을 때 무엇이 보이는지 써 주세요.
+- 강점을 먼저 쓰고, 낮은 점수도 결함으로 말하지 마세요.
+- 전문 용어는 처음 나올 때 쉬운 말로 풀어 주세요. "성장 가능성이 큽니다"처럼 누구에게나 맞는 말 대신 장면으로 써 주세요.
+- 같은 말을 되풀이해 길이를 늘리지 마세요. 한 번에 다 쓰기 어려우면 줄이지 말고 멈춘 뒤, 제가 "계속"이라고 하면 이어서 써 주세요.
+
+[답변 순서]
+1. 한눈에 보는 결과: 제가 적은 고민과 가장 관련 있는 점수를 골라 3~4문장으로.
+2. 검사별 결과: 검사마다 아래 세 가지를 차례로 써 주세요.
+   - 이 검사로 볼 수 있는 것
+   - 눈여겨본 점수 2~3개와 그 점수를 고른 이유
+   - ${w.life}
+3. 종합 해석: 여러 검사가 같은 곳을 가리키는 핵심 2~3개를 골라 주세요.
+   - 먼저 표로 보여 주세요. 칸은 "핵심 / 검사별 근거 점수 / 제가 적은 글과 이어지는 부분"이고, 짝이 되는 점수가 없으면 "없음"이라고 적어 주세요.
+   - 표 아래에 핵심마다 왜 그렇게 읽었는지 풀어 주세요. 검사끼리 결과가 달라 보이면 그 점도 적어 주세요.
+   - ${w.scene}
+   - 검사가 하나뿐이면 그 검사 안의 점수끼리 이어 주세요.
+4. 고민에 대한 답: 제가 적은 고민에 하나씩 답해 주세요. 결과만으로 답할 수 없는 질문이면 그렇다고 말해 주세요. 적은 고민이 없으면 이 결과가 일상에서 갖는 의미를 써 주세요.
+5. ${w.good}
+6. ${w.todo}
+7. 이 검사로 알 수 없는 것: 실제 상황이나 환경처럼 점수에 담기지 않은 것을 적어 주세요.
+
+맨 끝에는 이 문장을 그대로 적어 주세요: "※ 이 글은 AI가 쓴 해석이며 진단이 아닙니다. 정확한 평가는 전문가와 상담하시기 바랍니다."`;
   }
 
   // PDF 모드 고민 텍스트 조합 및 미리보기 실시간 업데이트
@@ -753,11 +816,11 @@
     if(c2) concernLines.push(`반복되는 패턴: ${c2}`);
     if(c3) concernLines.push(`가장 두려워하는 것: ${c3}`);
     if(c4) concernLines.push(`나에게 필요한 것: ${c4}`);
-    if(c5) concernLines.push(`상담자에게 하고 싶은 말: ${c5}`);
+    if(c5) concernLines.push(`더 전하고 싶은 말: ${c5}`);
     const concernText = concernLines.length
       ? concernLines.join('\n')
       : '(여기에 요즘 가장 신경 쓰이는 일이나 궁금한 점을 자유롭게 적어주세요. 없으면 그대로 두셔도 됩니다.)';
-    return buildHead('pdf') + '\n\n[현재 고민 상황]\n' + concernText;
+    return buildHead('pdf', v('pdf-who') || 'self') + '\n\n[현재 고민 상황]\n' + concernText;
   }
 
   function updatePdfPreview() {
@@ -770,6 +833,7 @@
     if (el) el.addEventListener('input', updatePdfPreview);
   });
 
+  document.getElementById('pdf-who').addEventListener('change', updatePdfPreview);
   updatePdfPreview();
 
   // ── TCI Sub-scale Toggle ──
@@ -785,9 +849,9 @@
   // ── Generate Prompt ──
   function generatePrompt() {
     const lines = [];
-    lines.push(buildHead('input') + '\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
+    lines.push(buildHead('input'));
     const al=v('alias'), g=v('gender'), a=v('age'), j=v('job'), mbtiDesc=v('mbti-desc');
-    lines.push(`\n📋 기본 정보`);
+    lines.push(`\n[기본 정보]`);
     if(al) lines.push(`이름(가명): ${al}`);
     if(g) lines.push(`성별: ${g}`);
     if(a) lines.push(`나이: 만 ${a}세`);
@@ -795,48 +859,41 @@
     if(mbtiDesc) lines.push(`MBTI 유형 · 자기 이해: ${mbtiDesc}`);
 
     const c1=v('concern-1'),c2=v('concern-2'),c3=v('concern-3'),c4=v('concern-4'),c5=v('concern-5');
-    lines.push(`\n🔴 현재 고민 상황`);
+    lines.push(`\n[현재 고민 상황]`);
     if(c1||c2||c3||c4||c5) {
       if(c1) lines.push(`요즘 힘든 점: ${c1}`);
       if(c2) lines.push(`반복되는 패턴: ${c2}`);
       if(c3) lines.push(`가장 두려워하는 것: ${c3}`);
       if(c4) lines.push(`나에게 필요한 것: ${c4}`);
-      if(c5) lines.push(`상담자에게 하고 싶은 말: ${c5}`);
+      if(c5) lines.push(`더 전하고 싶은 말: ${c5}`);
     } else {
       lines.push(`(별도 고민 없음)`);
     }
 
     if(state.tci) {
-      lines.push(`\n🧬 TCI 기질 및 성격검사 (백분위)`);
+      lines.push(`\n[TCI 기질 및 성격검사 (백분위)]`);
       const ns=v('tci-ns'),ha=v('tci-ha'),rd=v('tci-rd'),ps=v('tci-ps');
       const sd=v('tci-sd'),co=v('tci-co'),st=v('tci-st'),sc=v('tci-sc');
-      if(ns||ha||rd||ps) lines.push(`[기질] NS 자극추구: ${ns||'?'}% | HA 위험회피: ${ha||'?'}% | RD 사회적민감성: ${rd||'?'}% | PS 인내력: ${ps||'?'}%`);
-      if(sd||co||st) lines.push(`[성격] SD 자율성: ${sd||'?'}% | CO 연대감: ${co||'?'}% | ST 자기초월: ${st||'?'}%${sc?` | SC 합산: ${sc}%`:''}`);
-      const nsSub=[['NS1 탐험적흥분','tci-ns1'],['NS2 충동성','tci-ns2'],['NS3 사치무절제','tci-ns3'],['NS4 무질서자유','tci-ns4']].filter(f=>v(f[1])).map(f=>`${f[0]}: ${v(f[1])}%`);
-      if(nsSub.length) lines.push(`  NS 하위: ${nsSub.join(' | ')}`);
-      const haSub=[['HA1 예상불안','tci-ha1'],['HA2 불확실성공포','tci-ha2'],['HA3 낯가림','tci-ha3'],['HA4 피로무력','tci-ha4']].filter(f=>v(f[1])).map(f=>`${f[0]}: ${v(f[1])}%`);
-      if(haSub.length) lines.push(`  HA 하위: ${haSub.join(' | ')}`);
-      const rdSub=[['RD1 감상성','tci-rd1'],['RD3 애착','tci-rd3'],['RD4 의존성','tci-rd4']].filter(f=>v(f[1])).map(f=>`${f[0]}: ${v(f[1])}%`);
-      if(rdSub.length) lines.push(`  RD 하위: ${rdSub.join(' | ')}`);
-      const sdSub=[['SD1 책임감','tci-sd1'],['SD2 목적의식','tci-sd2'],['SD3 자원활용','tci-sd3'],['SD4 자기수용','tci-sd4'],['SD5 일치의지','tci-sd5']].filter(f=>v(f[1])).map(f=>`${f[0]}: ${v(f[1])}%`);
-      if(sdSub.length) lines.push(`  SD 하위: ${sdSub.join(' | ')}`);
-      const coSub=[['CO1 사회적수용','tci-co1'],['CO2 공감','tci-co2'],['CO3 이타심','tci-co3'],['CO4 협조성','tci-co4'],['CO5 순수양심','tci-co5']].filter(f=>v(f[1])).map(f=>`${f[0]}: ${v(f[1])}%`);
-      if(coSub.length) lines.push(`  CO 하위: ${coSub.join(' | ')}`);
-      const stSub=[['ST1 창조적자기망각','tci-st1'],['ST2 우주동일시','tci-st2'],['ST3 영적수용','tci-st3']].filter(f=>v(f[1])).map(f=>`${f[0]}: ${v(f[1])}%`);
-      if(stSub.length) lines.push(`  ST 하위: ${stSub.join(' | ')}`);
+      const pick=(arr)=>arr.filter(x=>x[1]).map(x=>`${x[0]} ${x[1]}`).join(' | ');
+      const temper=pick([['자극추구(NS)',ns],['위험회피(HA)',ha],['사회적 민감성(RD)',rd],['인내력(PS)',ps]]);
+      const charac=pick([['자율성(SD)',sd],['연대감(CO)',co],['자기초월(ST)',st],['자율성+연대감(SC)',sc]]);
+      if(temper) lines.push(`기질: ${temper}`);
+      if(charac) lines.push(`성격: ${charac}`);
+      const sub=[...document.querySelectorAll('#tci-sub-body select')].filter(x=>x.value).map(x=>`${x.previousElementSibling.textContent} ${x.value}`);
+      if(sub.length) lines.push(`하위척도(참고): ${sub.join(' | ')}`);
       const m=v('tci-memo'); if(m) lines.push(`특이사항: ${m}`);
     }
 
     if(state.mmpi) {
-      lines.push(`\n🧠 MMPI-2 (T점수)`);
-      const tv=[['VRIN','mmpi-vrin'],['F','mmpi-f'],['L','mmpi-l'],['K','mmpi-k']].filter(x=>v(x[1])).map(x=>`${x[0]}=${v(x[1])}`).join(' | ');
-      if(tv) lines.push(`[타당도] ${tv}`);
-      const cl=[['1번Hs','mmpi-1'],['2번D','mmpi-2'],['3번Hy','mmpi-3'],['4번Pd','mmpi-4'],['6번Pa','mmpi-6'],['7번Pt','mmpi-7'],['8번Sc','mmpi-8'],['9번Ma','mmpi-9'],['0번Si','mmpi-0']].filter(x=>v(x[1])).map(x=>`${x[0]}=${v(x[1])}`).join(' | ');
-      if(cl) lines.push(`[임상] ${cl}`);
+      lines.push(`\n[MMPI-2 (T점수)]`);
+      const tv=[['VRIN','mmpi-vrin'],['TRIN','mmpi-trin'],['F','mmpi-f'],['L','mmpi-l'],['K','mmpi-k']].filter(x=>v(x[1])).map(x=>`${x[0]}=${v(x[1])}`).join(' | ');
+      if(tv) lines.push(`타당도: ${tv}`);
+      const cl=[['1번Hs','mmpi-1'],['2번D','mmpi-2'],['3번Hy','mmpi-3'],['4번Pd','mmpi-4'],['5번Mf','mmpi-5'],['6번Pa','mmpi-6'],['7번Pt','mmpi-7'],['8번Sc','mmpi-8'],['9번Ma','mmpi-9'],['0번Si','mmpi-0']].filter(x=>v(x[1])).map(x=>`${x[0]}=${v(x[1])}`).join(' | ');
+      if(cl) lines.push(`임상: ${cl}`);
     }
 
     if(state.mbti) {
-      lines.push(`\n🎭 MBTI / GOLDEN`);
+      lines.push(`\n[MBTI / GOLDEN]`);
       const mt=v('mbti-type');
       if(mt) lines.push(`MBTI: ${mt.toUpperCase()}${v('mbti-ei')?` | E/I:${v('mbti-ei')}`:''}${v('mbti-sn')?` | S/N:${v('mbti-sn')}`:''}${v('mbti-tf')?` | T/F:${v('mbti-tf')}`:''}${v('mbti-jp')?` | J/P:${v('mbti-jp')}`:''}`);
       const gt=v('golden-type');
@@ -845,19 +902,21 @@
 
     if(state.sct) {
       const sf=[['나에게 가장 힘든 것은','sct-1'],['내가 아이였을 때','sct-2'],['나의 가장 큰 두려움은','sct-3'],['다른 사람들이 나를 볼 때','sct-4'],['나는 ~할 수 없어서 슬프다','sct-5'],['내가 정말 원하는 것은','sct-6'],['나는 ~ 때 행복하다','sct-7'],['나를 화나게 하는 것은','sct-8'],['나는 혼자 있을 때','sct-9'],['나의 어머니는','sct-10'],['나의 아버지는','sct-11']].filter(f=>v(f[1]));
-      if(sf.length){lines.push(`\n✍️ SCT 문장완성검사`); sf.forEach(f=>lines.push(`${f[0]}: ${v(f[1])}`)); const m=v('sct-memo'); if(m) lines.push(`[특이사항] ${m}`);}
+      if(sf.length){lines.push(`\n[SCT 문장완성검사]`); sf.forEach(f=>lines.push(`${f[0]}: ${v(f[1])}`)); const m=v('sct-memo'); if(m) lines.push(`특이사항: ${m}`);}
     }
 
     if(state.kiip) {
       const kf=[['C1 지배','kiip-c1'],['C2 자기중심','kiip-c2'],['C3 냉담','kiip-c3'],['C4 회피','kiip-c4'],['C5 비주장','kiip-c5'],['C6 과순응','kiip-c6'],['C7 자기희생','kiip-c7'],['C8 의존','kiip-c8']].filter(f=>v(f[1])).map(f=>`${f[0]}=${v(f[1])}`).join(' | ');
-      if(kf){lines.push(`\n🔄 K-IIP 대인관계검사 (T점수)`); lines.push(kf);}
+      if(kf){lines.push(`\n[K-IIP 대인관계 문제검사 (T점수)]`); lines.push(kf);}
     }
 
-    if(state.etc){const ec=v('etc-content'); if(ec){lines.push(`\n📌 기타 검사 결과`); lines.push(ec);}}
+    if(state.etc){const ec=v('etc-content'); if(ec){lines.push(`\n[기타 검사 결과]`); lines.push(ec);}}
 
-    lines.push(`\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n위 모든 결과를 통합하여, 제가 왜 이런 감정을 느끼고 이런 행동을 반복하는지 분석해 주세요.\n출력 구조 8개 항목 순서를 따라주세요.`);
+    lines.push(`\n위 점수를 [답변 순서] 1~7번에 맞춰 해석해 주세요.`);
 
-    document.getElementById('output-box').textContent = lines.join('\n');
+    // 켜 두고 비운 검사는 제목만 남지 않게 뺀다
+    const out = lines.filter((l,i)=>!(/^\n\[[^\]]+\]$/.test(l) && (i===lines.length-1 || lines[i+1].startsWith('\n'))));
+    document.getElementById('output-box').textContent = out.join('\n');
     document.getElementById('output-section').classList.add('visible');
     setTimeout(()=>document.getElementById('output-section').scrollIntoView({behavior:'smooth',block:'start'}), 100);
   }
