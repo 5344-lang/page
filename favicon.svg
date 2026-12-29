@@ -1,3 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <text y="26" font-size="26">🐻</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="10" fill="#fff"/><g transform="translate(5.6 5.6) scale(.825)"><path d="M54 4H14a6 6 0 0 0-6 6V54a6 6 0 0 0 6 6H54V55H15a3.5 3.5 0 0 1 0-7H54z" fill="#1f2a4d"/><path d="M34 4H46V33L40 27L34 33z" fill="#cf3c29"/></g></svg>
