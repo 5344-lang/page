@@ -159,7 +159,7 @@ const QUIZ = {
           ${r.why ? `<p class="qr-why">${r.why}</p>` : ''}
           <div class="qr-pricebox">${priceHtml}</div>
           <p class="qr-note">결과지, 종합 해석 보고서, AI 해석 프롬프트(TCI, JTCI 제외)가 포함된 가격입니다.</p>
-          ${(this.q1 === 'child' || `${this.q1}+${this.q2}` === 'student+study') ? '<p class="qr-note" style="margin-top:6px;">공부 습관·학습 방법이 궁금하다면 <a href="https://5344-lang.github.io/kids/" style="color:var(--brown);font-weight:700;">똑심마인드 키즈</a>에서 학년별 학습검사를 확인해 보세요.</p>' : ''}
+          ${(this.q1 === 'child' || `${this.q1}+${this.q2}` === 'student+study') ? '<p class="qr-note" style="margin-top:6px;">공부 습관·학습 방법이 궁금하다면 <a href="https://talksimmind.web.app/kids/" style="color:var(--brown);font-weight:700;">똑심마인드 키즈</a>에서 학년별 학습검사를 확인해 보세요.</p>' : ''}
         </div>
         <div class="qr-actions" style="${detail ? '' : 'grid-template-columns:1fr'}">
           <button type="button" class="btn btn-primary qr-btn" id="qrAdd">장바구니에 담기</button>
@@ -634,7 +634,7 @@ function applyPrices() {
   badge.innerHTML =
     `<div class="ph-info"><span class="ph-amount">${info.price.toLocaleString('ko-KR')}원</span><span class="ph-note">1인 기준${page === 'sts' ? ', 영아부터 성인까지 같은 가격' : ''}</span>` +
     `<p>PDF로 받는 것: ${get}. ${review}</p>` +
-    (kids ? `<p>${kids} <a href="https://5344-lang.github.io/kids/" class="text-link">똑심마인드 키즈</a></p>` : '') + `</div>` +
+    (kids ? `<p>${kids} <a href="https://talksimmind.web.app/kids/" class="text-link">똑심마인드 키즈</a></p>` : '') + `</div>` +
     `<button type="button" class="btn btn-green ph-add">장바구니에 담기</button>`;
   badge.querySelector('.ph-add').addEventListener('click', () => quickAddCart(page, 'test'));
   specGrid.after(badge);
