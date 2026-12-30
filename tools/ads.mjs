@@ -5,6 +5,8 @@ export const ADS = {
   slot: '',   // 심사 통과 뒤 만든 디스플레이 광고 단위 번호. 넣으면 바닥글 위에 광고가 나옵니다.
 };
 
+// 관리자 화면에는 광고도 확인 태그도 넣지 않습니다.
+const SKIP_PAGE = new Set(['admin.html']);
 // 광고를 넣지 않는 화면: 장바구니, 검사 점수를 적는 AI 화면, 개인정보처리방침
 const NO_AD = new Set(['pages/cart.html', 'ai.html', 'privacy.html']);
 
@@ -26,7 +28,7 @@ export function checkAds({ client, slot } = ADS) {
 export const adsTxt = ({ client } = ADS) => `google.com, ${client.replace('ca-', '')}, DIRECT, f08c47fec0942fa0\n`;
 
 export function addAds(html, f, { client, slot } = ADS) {
-  if (!client) return html;
+  if (!client || SKIP_PAGE.has(f)) return html;
   let s = once(html, '</head>', `  <meta name="google-adsense-account" content="${client}">\n</head>`, f);
   if (f !== 'privacy.html')
     s = once(s, '</nav>\n  </div>\n</footer>', `  <a href="${'../'.repeat(f.split('/').length - 1)}privacy.html">개인정보처리방침</a>\n    </nav>\n  </div>\n</footer>`, f);
