@@ -70,6 +70,10 @@ write(path.join(out, 'public/sitemap.xml'), `<?xml version="1.0" encoding="UTF-8
 write(path.join(out, 'public/robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${NEW}/sitemap.xml\n`);
 redirects(pageDir, '/', 'redirect-page');
 redirects(kidsDir, '/kids/', 'redirect-kids');
-write(path.join(out, 'firebase.json'), JSON.stringify({ hosting: { site: 'talksimmind', public: 'public', ignore: ['firebase.json', '**/.*'],
+// 예전에 나간 링크 중 .html 없이 적힌 것(/page/ai)도 열리게 합니다.
+const noExt = [[pageDir, '/'], [kidsDir, '/kids/']].flatMap(([d, base]) => files(d)
+  .filter(f => f.endsWith('.html') && !isVerify(f) && f !== 'index.html')
+  .map(f => ({ source: base + f.replace(/\.html$/, ''), destination: base + f })));
+write(path.join(out, 'firebase.json'), JSON.stringify({ hosting: { site: 'talksimmind', public: 'public', ignore: ['firebase.json', '**/.*'], rewrites: noExt,
   headers: [{ source: '**/*.@(html|js|css)', headers: [{ key: 'Cache-Control', value: 'no-cache' }] }] } }, null, 2) + '\n');
 console.log(`완료: ${out}`);
