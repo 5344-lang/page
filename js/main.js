@@ -158,7 +158,7 @@ const QUIZ = {
           <div class="qr-tests">${r.tests.map(t => `<span>${t}</span>`).join('')}</div>
           ${r.why ? `<p class="qr-why">${r.why}</p>` : ''}
           <div class="qr-pricebox">${priceHtml}</div>
-          <p class="qr-note">결과지, 종합 해석 보고서, AI 해석 프롬프트가 포함된 가격입니다.</p>
+          <p class="qr-note">결과지, 종합 해석 보고서, AI 해석 프롬프트(TCI, JTCI 제외)가 포함된 가격입니다.</p>
           ${(this.q1 === 'child' || `${this.q1}+${this.q2}` === 'student+study') ? '<p class="qr-note" style="margin-top:6px;">공부 습관·학습 방법이 궁금하다면 <a href="https://5344-lang.github.io/kids/" style="color:var(--brown);font-weight:700;">똑심마인드 키즈</a>에서 학년별 학습검사를 확인해 보세요.</p>' : ''}
         </div>
         <div class="qr-actions" style="${detail ? '' : 'grid-template-columns:1fr'}">
@@ -620,7 +620,7 @@ function applyPrices() {
 
   // 가격, 받는 것, 담기를 이 상자 한곳에서만 안내합니다
   const get = {
-    tci: '결과지 2쪽, 해석상담보고서 6~7쪽, AI 해석 프롬프트', cat: '결과지(간략형 1쪽 또는 상세형 11쪽), AI 해석 프롬프트',
+    tci: '결과지 2쪽, 해석상담보고서 6~7쪽', cat: '결과지(간략형 1쪽 또는 상세형 11쪽), AI 해석 프롬프트',
     mlst: `${RESULT_PAGES.mlst}, 공부법용 AI 프롬프트`, kcmii: `${RESULT_PAGES.kcmii}, 전공 탐색용 AI 프롬프트`,
     sts: `${RESULT_PAGES.sts}(동물 유형 설명, 양육 코칭 포함), AI 해석 프롬프트`
   }[page] || `${RESULT_PAGES[page] || '결과지'}, AI 해석 프롬프트`;
