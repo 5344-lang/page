@@ -1,18 +1,19 @@
 # 🐻 똑심 마음연구소 — 사이트 소스
 
 > 크몽 연동 심리검사 소개 사이트 (아이 학습·공부법 검사는 별도 사이트 똑심마인드 키즈)  
-> GitHub Pages 배포 기준으로 제작됨
+> Firebase Hosting으로 공개
 
 ## 🔗 링크
 
-- **GitHub Pages URL**: `https://5344-lang.github.io/page/`
-- **크몽 문의**: https://kmong.com/gig/766983 (검사·패키지별 상품은 `js/links.js`의 `KMONG`, `kmongUrlFor`)
-- **똑심마인드 키즈**: https://5344-lang.github.io/kids/
+- **사이트 주소**: https://talksimmind.web.app/ (Firebase 프로젝트 `un-rights-game`의 `talksimmind` 사이트)
+- **옛 주소**: `https://5344-lang.github.io/page/` (새 주소로 넘기는 이동 페이지만 있음)
+- **크몽 문의**: https://kmong.com/gig/766983 (검사·패키지별 상품은 `site/js/links.js`의 `KMONG`, `kmongUrlFor`)
+- **똑심마인드 키즈**: https://talksimmind.web.app/kids/
 
 ## 📁 파일 구조
 
 ```
-site제작/
+site/
 ├── index.html          ← 메인 홈 (전체 검사 라인업 + 패키지 + 퀴즈 팝업)
 ├── css/
 │   └── style.css       ← 공통 스타일시트 (어스 톤, 반응형)
@@ -31,11 +32,16 @@ site제작/
     └── kcmii.html       ← KCMII-2 대학전공선택검사 (Holland 이론)
 ```
 
-## 🚀 GitHub Pages 배포 방법
+## 🚀 고치고 올리는 방법
 
-1. `https://github.com/5344-lang/page` 레포에 이 폴더 내용을 push
-2. Settings → Pages → Branch: `main`, Folder: `/ (root)` 선택 후 Save
-3. 약 1~2분 후 `https://5344-lang.github.io/page/` 에서 확인
+- 원본은 `site/`에 있습니다. 저장소 맨 위의 html은 옛 주소용 이동 페이지이니 고치지 마세요.
+- `site/`를 고쳐 main에 push해도 새 주소는 바로 바뀌지 않습니다. 아래 명령을 Firebase에 로그인된 곳(예: Firebase 콘솔의 Cloud Shell)에서 실행해야 바뀝니다. 똑심과 키즈가 함께 올라갑니다.
+
+```
+curl -sL https://raw.githubusercontent.com/5344-lang/page/main/tools/deploy.sh | sh
+```
+
+- `site/`에 새 html을 만들어도 옛 주소에는 이동 페이지가 필요 없습니다. 옛 주소에 없던 페이지이기 때문입니다.
 
 ## ✏️ 커스터마이징 메모
 
@@ -59,7 +65,7 @@ site제작/
 
 
 ## 가격·링크 수정
-- 관리자 페이지는 없앴습니다. 가격·판매 여부·크몽 링크는 `js/links.js` 한 파일만 고치면 됩니다.
+- 관리자 페이지는 없앴습니다. 가격·판매 여부·크몽 링크는 `site/js/links.js` 한 파일만 고치면 됩니다.
 - 저장소에 토큰·비밀번호를 올리지 마세요.
 
 ## 🧒 키즈 연동

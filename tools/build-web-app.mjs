@@ -1,19 +1,19 @@
 // 똑심(page)과 키즈(kids)를 합쳐 새 주소용 파일과 옛 주소용 이동 페이지를 만듭니다.
-// 사용법: node tools/build-web-app.mjs <kids 폴더> <결과 폴더>
-//   결과: public/(새 주소에 올릴 것), redirect-page/, redirect-kids/(옛 저장소에 올릴 것)
+// 사용법: node tools/build-web-app.mjs <kids 저장소 폴더> <결과 폴더>
+//   결과: public/(새 주소에 올릴 것), redirect-page/, redirect-kids/(각 저장소 맨 위에 둘 것)
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const NEW = 'https://talksimmind.web.app';
 const OLD = 'https://5344-lang.github.io';
-const pageDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const pageDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../site');
 const [kidsArg, outArg] = process.argv.slice(2);
 if (!kidsArg || !outArg) { console.error('사용법: node tools/build-web-app.mjs <kids 폴더> <결과 폴더>'); process.exit(1); }
-const kidsDir = path.resolve(kidsArg), out = path.resolve(outArg);
+const kidsDir = path.resolve(kidsArg, 'site'), out = path.resolve(outArg);
 if (fs.existsSync(out)) { console.error(`결과 폴더가 이미 있습니다: ${out}`); process.exit(1); }
 
-const SKIP = new Set(['.git', '.gitignore', '.claude', 'tools', 'README.md', 'sitemap.xml', 'firebase.json', '.firebaserc']);
+const SKIP = new Set(['sitemap.xml']);
 const swap = s => s.replaceAll(`${OLD}/page/`, `${NEW}/`).replaceAll(`${OLD}/kids/`, `${NEW}/kids/`);
 const isVerify = f => /^google[0-9a-f]+\.html$/.test(path.basename(f));
 
