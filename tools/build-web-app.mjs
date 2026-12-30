@@ -4,6 +4,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { ADS, addAds, adsTxt, checkAds } from './ads.mjs';
+
+checkAds();
 
 const NEW = 'https://talksimmind.web.app';
 const OLD = 'https://5344-lang.github.io';
@@ -13,7 +16,7 @@ if (!kidsArg || !outArg) { console.error('사용법: node tools/build-web-app.mj
 const kidsDir = path.resolve(kidsArg, 'site'), out = path.resolve(outArg);
 if (fs.existsSync(out)) { console.error(`결과 폴더가 이미 있습니다: ${out}`); process.exit(1); }
 
-const SKIP = new Set(['sitemap.xml']);
+const SKIP = new Set(['sitemap.xml', ...(ADS.client ? [] : ['privacy.html'])]); // 개인정보처리방침은 광고를 쓸 때만 올립니다
 const swap = s => s.replaceAll(`${OLD}/page/`, `${NEW}/`).replaceAll(`${OLD}/kids/`, `${NEW}/kids/`);
 const isVerify = f => /^google[0-9a-f]+\.html$/.test(path.basename(f));
 
@@ -35,6 +38,7 @@ function site(dir, base) {
     // 대표 주소 표시. kids/test.html은 ?t= 값마다 다른 페이지라 넣지 않습니다.
     if (f.endsWith('.html') && !isVerify(f) && !(base === '/kids/' && f === 'test.html') && !s.includes('rel="canonical"'))
       s = s.replace('</head>', `  <link rel="canonical" href="${urlOf(base, f)}">\n</head>`);
+    if (base === '/' && f.endsWith('.html') && !isVerify(f)) s = addAds(s, f);
     write(dst, s);
   }
 }
@@ -68,6 +72,7 @@ site(kidsDir, '/kids/');
 const locs = [pageDir, kidsDir].flatMap(d => swap(fs.readFileSync(path.join(d, 'sitemap.xml'), 'utf8')).match(/<url>.*?<\/url>/gs));
 write(path.join(out, 'public/sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${locs.join('\n')}\n</urlset>\n`);
 write(path.join(out, 'public/robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${NEW}/sitemap.xml\n`);
+if (ADS.client) write(path.join(out, 'public/ads.txt'), adsTxt());
 redirects(pageDir, '/', 'redirect-page');
 redirects(kidsDir, '/kids/', 'redirect-kids');
 // 예전에 나간 링크 중 .html 없이 적힌 것(/page/ai)도 열리게 합니다.
